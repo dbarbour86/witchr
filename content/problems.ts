@@ -34,6 +34,7 @@ export const PROBLEM_HUBS: ProblemHub[] = [
       "leave-me-alone-protection",
       "return-to-sender",
       "cut-the-cord",
+      "stop-carrying-work-home",
     ],
     tarotSlug: "should-i-let-this-go",
     sigilIds: ["protection", "boundaries", "calm"],

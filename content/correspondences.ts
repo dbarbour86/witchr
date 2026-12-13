@@ -2004,7 +2004,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
       {
         label: "Common Pairings",
         value:
-          "[Black Candle](/candles/black) (dual balancing & shadow work), [Coarse Salt](/ingredients/salt) (purification barrier), [Rosemary](/herbs/rosemary) (solar cleansing), [Lavender](/herbs/lavender) (tranquil peace), Clear quartz",
+          "[Black Candle](/candles/black) (dual balancing & shadow work), [Blue Candle](/candles/blue) (calm communication & emotional peace), [Coarse Salt](/ingredients/salt) (purification barrier), [Rosemary](/herbs/rosemary) (solar cleansing), [Lavender](/herbs/lavender) (tranquil peace), Clear quartz",
       },
       {
         label: "Symbolic Key",
@@ -2060,7 +2060,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
         id: "universal-substitute",
         title: "The Universal Substitute Tradition (And Its Realistic Boundaries)",
         content: [
-          "One of the foundational rules taught to beginner witches is that a white candle can substitute for any other candle color in any ritual. If a spell calls for green (wealth), blue (peace), red (vitality), or yellow (focus), traditional lore holds that an ordinary white candle works just as effectively.",
+          "One of the foundational rules taught to beginner witches is that a white candle can substitute for any other candle color in any ritual. If a spell calls for green (wealth), [blue](/candles/blue) (peace), red (vitality), or yellow (focus), traditional lore holds that an ordinary white candle works just as effectively.",
           "**Why the Substitution Works:** Color magic relies primarily on psychological association. Colors act as visual triggers that anchor the practitioner's subconscious mind to a specific intention. Because white contains all wavelengths of light, it metaphysically holds the latent potential of every color. More importantly, historical folk practitioners used white and beeswax candles simply because colored waxes were cost-prohibitive or non-existent in their regions.",
           "**Where Specific Colors Still Excel:** While a white candle will never fail or invalidate a working, specific colors like [black candles](/candles/black) or [red candles](/candles/red) provide sharper somatic contrast. If you are conducting a painful cord-cutting or establishing an unbreachable perimeter, a black candle provides a visual weight that reinforces closure in a way white wax cannot quite duplicate. Use white freely as a substitute, but treat distinct colors as deliberate sensory amplifiers when you have them on hand.",
         ],
@@ -4754,6 +4754,12 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
         purpose:
           "Softens mint's fast velocity with patient calm, ensuring business momentum does not cause personal burnout.",
       },
+      {
+        name: "Coffee",
+        link: "/ingredients/coffee",
+        purpose:
+          "Combines mint's crisp mental clarity with coffee's brisk, waking momentum to cut through morning sluggishness and sustain focused work.",
+      },
     ],
     faqs: [
       {
@@ -6633,7 +6639,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
     {
       label: "Common Pairings",
       value:
-        "[Cinnamon](/herbs/cinnamon) (catalytic heat & speed), [Honey](/ingredients/honey) (sweetening attraction), [Bay Leaf](/herbs/bay-leaf) (victory & authority), [Sweet Basil](/herbs/basil) (household peace), [Coarse Salt](/ingredients/salt) (grounded purification)",
+        "[Cinnamon](/herbs/cinnamon) (catalytic heat & speed), [Honey](/ingredients/honey) (sweetening attraction), [Bay Leaf](/herbs/bay-leaf) (victory & authority), [Sweet Basil](/herbs/basil) (household peace), [Coarse Salt](/ingredients/salt) (grounded purification), [Coffee](/ingredients/coffee) (sharp focus & morning momentum)",
     },
     {
       label: "Folk Names",
@@ -6801,6 +6807,12 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
       link: "/ingredients/salt",
       purpose:
         "Grounds high-vibration citrus oils into stable physical earth, ensuring financial and emotional rituals remain firmly anchored in reality.",
+    },
+    {
+      name: "Coffee",
+      link: "/ingredients/coffee",
+      purpose:
+        "Pairs solar citrus brightness with coffee's grounded waking drive for clear-headed creative output and steady financial momentum.",
     },
   ],
   faqs: [
@@ -7036,6 +7048,365 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
     seoTitle: "Pink Candle Meaning in Witchcraft: Self-Love & Affection",
     seoDescription:
       "Learn what pink candles symbolize in witchcraft and how to use one for self-love, friendship, or gentle repair, with a simple flameless practice.",
+  },
+  {
+    slug: "coffee",
+    name: "Coffee",
+    h1: "Coffee in Witchcraft",
+    heroImage: {
+      src: "/images/coffee-witchcraft-hero.webp",
+      alt: "Purple and black screenprint illustration of roasted coffee beans and ground coffee",
+      width: 1024,
+      height: 1024,
+    },
+    category: "ingredient",
+    categoryLabel: "Ingredient",
+    primaryIntent: "Focus & Momentum",
+    routePrefix: "ingredients",
+    oneLiner:
+      "A roasted pantry staple used in modern witchcraft to symbolize sharp focus, brisk momentum, grounding, and practical prosperity.",
+    quickAnswer:
+      "In modern witchcraft, coffee represents alertness, forward momentum, grounded focus, and decisive follow-through. Because it is already part of many daily routines, coffee works best as a practical anchor: pairing a mindful morning cup or a small dish of roasted beans with one concrete task or financial check-in.",
+    referenceTable: [
+      {
+        label: "Primary Associations",
+        value:
+          "Focus, mental alertness, momentum, grounding, decisive action, prosperity",
+      },
+      {
+        label: "Intentions",
+        value:
+          "Breaking procrastination, financial clarity, steady work output, clearing sluggishness",
+      },
+      {
+        label: "Classical Element",
+        value:
+          "Earth & Fire (roasted seed grounded in Earth, awakened by heat and stimulation)",
+      },
+      {
+        label: "Common Forms",
+        value:
+          "Whole roasted beans, fresh grounds, brewed black coffee, dried used grounds for garden compost",
+      },
+      {
+        label: "Common Pairings",
+        value:
+          "[Cinnamon](/herbs/cinnamon) (prosperity speed), [Mint](/herbs/mint) (crisp mental clarity), [Orange Peel](/ingredients/orange-peel) (bright creative energy), [Green Candle](/candles/green) (steady financial growth)",
+      },
+      {
+        label: "Botanical Specimen",
+        value: "Coffea arabica / Coffea canephora (roasted seeds)",
+      },
+    ],
+    correspondences: {
+      uses: [
+        "Breaking through procrastination",
+        "Anchoring morning focus",
+        "Supporting financial momentum",
+        "Grounding scattered attention",
+      ],
+      element: "Earth / Fire",
+      colors: ["Espresso Black", "Roasted Umber"],
+      intentions: [
+        "Focus & clarity",
+        "Momentum & follow-through",
+        "Practical prosperity",
+        "Dispelling sluggishness",
+      ],
+      symbolicAssociations: [
+        "Waking alertness",
+        "Roasted endurance",
+        "Steady daily rhythm",
+        "Catalytic drive",
+      ],
+    },
+    traditionalLore: [
+      "Coffee is not a fixture of medieval European herbals; its global spread as a roasted beverage accelerated from East Africa and the Arabian Peninsula into wider trade networks from the 15th century onward. In modern kitchen and folk witchcraft, practitioners adopt coffee for what it visibly does: it wakes the senses, sharpens attention, and marks the transition from rest into deliberate work.",
+      "Because roasted beans are dark, aromatic, and earthy, modern correspondence systems treat coffee as an Earth-and-Fire ally—grounded enough to steady scattered thoughts, yet brisk enough to move stagnant plans forward.",
+    ],
+    modernWitchrUse: [
+      "In Witchr's grounded approach, coffee is not a substitute for sleep, rest, or financial planning. Instead, it serves as a reliable threshold marker between drifting and acting. Stirring a morning cup clockwise while naming your top priority turns an ordinary habit into a focused intention.",
+      "For prosperity and work momentum, place a small dish of whole beans beside your workspace or pair it with a [Green Candle](/candles/green) when reviewing budgets, sending invoices, or tackling overdue tasks. When the session ends, you have both a sensory anchor and measurable progress.",
+    ],
+    detailedSections: [
+      {
+        id: "focus-momentum-prosperity",
+        title: "Focus, Momentum & Prosperity Symbolism",
+        content: [
+          "Coffee's symbolic reputation in modern witchcraft rests on three practical qualities: focus, momentum, and prosperity. Its bitter, roasted depth cuts through mental fog and daydreams, reminding you to deal with what is actually on your desk.",
+          "In [money and clarity work](/money), coffee is often paired with [Cinnamon](/herbs/cinnamon) or [Orange Peel](/ingredients/orange-peel) to symbolize brisk movement—not passive wishing, but alert follow-through on invoices, budgets, and skill-building.",
+        ],
+      },
+      {
+        id: "practical-uses",
+        title: "Practical Modern Applications",
+        content: [
+          "You do not need elaborate tools to work with coffee. Keep applications simple, clean, and grounded in daily life:",
+        ],
+        subsections: [
+          {
+            title: "1. The Morning Priority Stir",
+            content: [
+              "While brewing or stirring your morning cup (caffeinated or decaf), name one specific task you will finish before noon. Let the first sip mark the start of focused effort.",
+            ],
+          },
+          {
+            title: "2. Workspace Bean Dish",
+            content: [
+              "Keep three to seven whole roasted beans in a small ceramic dish beside your keyboard or ledger during deep-work blocks. Touch a bean when you notice distraction pulling you off-task.",
+            ],
+          },
+          {
+            title: "3. Paired Prosperity Check-In",
+            content: [
+              "Set a cup of coffee beside an unlit or safely lit [Green Candle](/candles/green) while reviewing bank balances, paying bills, or updating client proposals.",
+            ],
+          },
+        ],
+      },
+    ],
+    pairings: [
+      {
+        name: "Orange Peel",
+        link: "/ingredients/orange-peel",
+        purpose:
+          "Adds bright solar optimism and creative warmth to coffee's sharp, grounded focus.",
+      },
+      {
+        name: "Cinnamon",
+        link: "/herbs/cinnamon",
+        purpose:
+          "Traditional warming spice paired with coffee to symbolize fast financial momentum and decisive action.",
+      },
+      {
+        name: "Mint",
+        link: "/herbs/mint",
+        purpose:
+          "Sharpens mental clarity and refreshes stale concentration during long work or study sessions.",
+      },
+      {
+        name: "Green Candle",
+        link: "/candles/green",
+        purpose:
+          "Anchors steady financial stewardship and practical abundance alongside coffee's waking drive.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What does coffee symbolize in witchcraft?",
+        answer:
+          "In modern witchcraft, coffee symbolizes alertness, focus, forward momentum, and grounded drive. Practitioners use it to mark the start of focused work, cut through sluggishness, and reinforce practical prosperity habits.",
+      },
+      {
+        question: "Can I use decaf coffee or whole beans instead of drinking caffeine?",
+        answer:
+          "Yes. Decaf coffee, a small dish of whole roasted beans, or even the aroma of fresh grounds carries the same symbolic association with focus and momentum without requiring caffeine intake.",
+      },
+      {
+        question: "Is coffee used in money or prosperity rituals?",
+        answer:
+          "Yes. In modern folk practice, coffee is often paired with cinnamon, mint, or a green candle during budgeting, invoicing, and work-focus rituals to symbolize brisk, attentive follow-through.",
+      },
+    ],
+    safetyNotes: [
+      "Caffeine Sensitivity: Pay attention to your own tolerance, heart rate, sleep schedule, and medical guidance. Use decaf coffee or whole unbrewed beans as a visual focus if caffeine triggers anxiety or insomnia.",
+      "Pet Safety: Coffee beans, grounds, and brewed coffee contain caffeine and theobromine, which are toxic to dogs and cats. Keep bean dishes, mugs, and composted grounds out of pets' reach.",
+      "Fire & Burn Safety: Never sprinkle dry coffee grounds directly onto a candle wick or open flame, as fine grounds can flare or clog the wick. Keep hot mugs stable and away from loose papers and altar cloths.",
+    ],
+    tryIt: {
+      title: "One cup, one finished task",
+      instruction:
+        "Before taking the first sip of your morning coffee (or while holding a warm mug of decaf), write down one concrete 15-minute task on a sticky note. Set the note beside your mug and complete that task before checking messages or social feeds.",
+    },
+    relatedHubSlug: "money",
+    relatedRitualSlugs: ["money-reset", "get-your-shit-together"],
+    seoTitle: "Coffee in Witchcraft: Meaning, Uses & Correspondences",
+    seoDescription:
+      "Explore coffee's symbolism in witchcraft, from focus and momentum to prosperity, with practical correspondences and a simple intention practice.",
+  },
+  {
+    slug: "blue",
+    name: "Blue Candle",
+    h1: "Blue Candle Meaning in Witchcraft",
+    heroImage: {
+      src: "/images/blue-candle-witchcraft-hero.webp",
+      alt: "Purple and black screenprint illustration of a single ceremonial candle with steady flame and celestial accents",
+      width: 1344,
+      height: 756,
+    },
+    category: "candle",
+    categoryLabel: "Candle",
+    primaryIntent: "Peace & Communication",
+    routePrefix: "candles",
+    oneLiner:
+      "A candle color associated with emotional calm, honest communication, quiet truth, and steady resolution.",
+    quickAnswer:
+      "In modern candle magic, blue symbolizes peace, clear communication, emotional steadiness, and speaking the truth without unnecessary heat. Practitioners use a blue candle—lit safely or kept unlit—as a quiet visual anchor before hard conversations, during conflict cooling, or when seeking mental calm.",
+    referenceTable: [
+      {
+        label: "Primary Associations",
+        value:
+          "Peace, honest communication, emotional cooling, truth, patience, clarity",
+      },
+      {
+        label: "Intentions",
+        value:
+          "De-escalating tension, preparing for hard conversations, restful evening wind-down, steady perspective",
+      },
+      {
+        label: "Classical Element",
+        value:
+          "Water & Air (cooling emotional turbulence while supporting clear, measured speech)",
+      },
+      {
+        label: "Common Shades",
+        value:
+          "Pale sky blue (calm & gentleness), royal or cobalt blue (clarity, truth & steadiness)",
+      },
+      {
+        label: "Common Pairings",
+        value:
+          "[White Candle](/candles/white) (clean-slate clarity), [Lavender](/herbs/lavender) (nervous-system calm), [Chamomile](/herbs/chamomile) (patient de-escalation)",
+      },
+    ],
+    correspondences: {
+      uses: [
+        "Preparing for honest conversations",
+        "Cooling heated emotional tension",
+        "Anchoring evening peace and clarity",
+        "Listening with patience and steadiness",
+      ],
+      element: "Water / Air",
+      colors: ["Sky Blue", "Cobalt Blue", "Indigo"],
+      intentions: [
+        "Peace & calm",
+        "Honest communication",
+        "Clarity & truth",
+        "Emotional steadiness",
+      ],
+      symbolicAssociations: [
+        "Still water",
+        "Clear sky",
+        "Measured speech",
+        "Quiet resolve",
+      ],
+    },
+    traditionalLore: [
+      "Color-coded candle magic is largely a modern 20th-century folk and occult convention rather than an ancient grimoire rule. Historically, most working practitioners used whatever undyed beeswax or tallow candles were available, and white remains the traditional universal substitute.",
+      "Within modern color symbolism, blue draws on everyday human associations with deep water and clear skies: qualities that cool anger, slow down reactive speech, and create room for honest dialogue.",
+    ],
+    modernWitchrUse: [
+      "In Witchr's grounded practice, a blue candle does not make another person agree with you or force a smooth outcome. Instead, it acts as a deliberate pause button—helping you lower your shoulders, organize your thoughts, and decide what you actually mean to say before speaking.",
+      "Before a difficult talk, pair a blue candle with the [Before You Say It](/rituals/before-you-say-it) ritual or [confidence and stature work](/confidence) so you enter the conversation steady rather than defensive.",
+    ],
+    detailedSections: [
+      {
+        id: "peace-truth-communication",
+        title: "Peace, Truth & Communication Symbolism",
+        content: [
+          "Blue sits at the quiet end of candle color symbolism. Where red channels urgency and heat, blue encourages measured breath, honest listening, and truth spoken without cruelty.",
+          "Practitioners reach for blue candles when words feel tangled—whether preparing for a boundary conversation, cooling down after an argument, or untangling self-doubt in a journal.",
+        ],
+      },
+      {
+        id: "blue-vs-white",
+        title: "Blue Candle vs. White Candle: How to Choose",
+        content: [
+          "Blue and [white candles](/candles/white) overlap around truth and clarity, but they serve slightly different moments in practice:",
+          "White Candle: Best for a neutral clean slate, clearing stagnant room energy, fresh starts, and universal substitution when you do not have a specific color on hand.",
+          "Blue Candle: Best when the issue is specifically relational, emotional, or verbal—such as calming reactive anger, finding honest words, or restoring quiet peace after conflict.",
+        ],
+      },
+      {
+        id: "practical-uses",
+        title: "Practical Modern Applications",
+        content: [
+          "You can work with a blue candle lit, unlit, or in flameless LED form:",
+        ],
+        subsections: [
+          {
+            title: "1. Pre-Conversation Clarity Pause",
+            content: [
+              "Set an unlit blue candle beside your notebook before a tough call or meeting. Write down the single honest point you need to communicate in one plain sentence.",
+            ],
+          },
+          {
+            title: "2. Evening De-Escalation Reset",
+            content: [
+              "After a stressful day, place a blue candle near a cup of [Chamomile](/herbs/chamomile) tea or a sprig of [Lavender](/herbs/lavender). Spend five quiet minutes letting your breathing slow before replying to lingering messages.",
+            ],
+          },
+          {
+            title: "3. Truth-Seeking Journaling Anchor",
+            content: [
+              "Use a blue candle as a visual boundary on your desk while journaling through a confusing decision, separating what you know to be true from anxious guesswork.",
+            ],
+          },
+        ],
+      },
+    ],
+    pairings: [
+      {
+        name: "White Candle",
+        link: "/candles/white",
+        purpose:
+          "Pairs neutral clean-slate purification with blue's calm focus for clear, unclouded truth.",
+      },
+      {
+        name: "Lavender",
+        link: "/herbs/lavender",
+        purpose:
+          "Eases nervous tension and supports steady, composed breathing during vulnerable conversations.",
+      },
+      {
+        name: "Chamomile",
+        link: "/herbs/chamomile",
+        purpose:
+          "Softens frustration and impatience, helping you listen clearly without escalating conflict.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What does a blue candle mean in witchcraft?",
+        answer:
+          "In modern witchcraft, a blue candle symbolizes peace, emotional calm, truth, and honest communication. Practitioners use it to cool tension, organize thoughts before hard conversations, and support steady listening.",
+      },
+      {
+        question: "What is the difference between a blue candle and a white candle?",
+        answer:
+          "A white candle is a universal clean-slate candle for purification, fresh starts, and general clarity. A blue candle is more specifically focused on emotional cooling, patience, and honest communication.",
+      },
+      {
+        question: "Can I use a flameless or unlit blue candle?",
+        answer:
+          "Yes. An unlit blue candle or a flameless LED candle works well as a visual focus—especially in apartments, shared spaces, or late-night reflection when open flames are impractical.",
+      },
+    ],
+    safetyNotes: [
+      "Fire Safety: Never leave a burning candle unattended. Place lit candles in stable, heat-resistant glass, ceramic, or metal holders away from curtains, paper, and dried herbs.",
+      "Wick & Wax Care: Trim wicks to about a quarter inch before lighting to prevent soot and high, flickering flames, and extinguish candles safely before leaving the room or going to sleep.",
+    ],
+    tryIt: {
+      title: "Flameless truth-in-one-sentence practice",
+      instruction:
+        "Place an unlit or flameless blue candle on your desk. Take three slow breaths, then write one honest, non-defensive sentence describing what you actually need to say or clarify today. Keep that sentence beside you until you act on it.",
+    },
+    featuredRitual: {
+      badge: "Try this ritual",
+      title: "Before You Say It",
+      subtitle:
+        "A 5-minute thyme ritual to ground your nervous system and find the first sentence before a hard conversation.",
+      slug: "before-you-say-it",
+    },
+    relatedHubSlug: "confidence",
+    relatedRitualSlugs: [
+      "before-you-say-it",
+      "stop-carrying-work-home",
+      "confidence-before-you-walk-in",
+    ],
+    seoTitle: "Blue Candle Meaning in Witchcraft: Peace, Truth & Communication",
+    seoDescription:
+      "Learn what blue candles symbolize in witchcraft, including calm, honest communication and clarity, with correspondences and a simple practice.",
   },
 ];
 

@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: RitualPageProps): Promise<Met
   }
 
   return {
-    title: ritual.title,
+    title: (ritual.seoTitle || ritual.title).replace(/\s*\|\s*Witchr\s*$/i, ""),
     description: ritual.seoDescription || ritual.hook,
     alternates: {
       canonical: `https://www.witchr.com/rituals/${ritual.slug}`,
@@ -151,7 +151,7 @@ export default async function RitualDetailPage({ params }: RitualPageProps) {
           What this ritual is for
         </h2>
         <p className="text-bone-muted text-base leading-relaxed pt-1 font-sans">
-          {ritual.whatItsActuallyFor}
+          <FormattedProse text={ritual.whatItsActuallyFor} />
         </p>
       </section>
 

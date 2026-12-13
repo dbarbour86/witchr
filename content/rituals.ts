@@ -670,6 +670,7 @@ export const RITUALS: Ritual[] = [
     substitutions: [
       "No fresh thyme? A pinch of dried thyme from your kitchen works just as well.",
       "No paper? Use the notes app on your phone, though handwriting grounds your thoughts more effectively.",
+      "Optional anchor: Set an unlit or flameless [blue candle](/candles/blue) beside your paper to support calm, honest communication.",
     ],
     steps: [
       {
@@ -703,6 +704,70 @@ export const RITUALS: Ritual[] = [
     seoTitle: "Before You Say It — A 5-Minute Thyme Ritual",
     seoDescription:
       "A 5-minute thyme ritual before a hard conversation. Ground your nervous system, name what you're avoiding, and find your opening line.",
+    printableAvailable: false,
+  },
+  {
+    slug: "stop-carrying-work-home",
+    title: "Stop Carrying Work Home Ritual",
+    category: "Protection",
+    hook: "For when you've clocked out but your mind is still answering to work.",
+    purpose: "Create a symbolic boundary between work obligations and personal time.",
+    whatItsActuallyFor:
+      "When the workday ends without a clear physical marker, unfinished tasks follow you into dinner and sleep. This brief boundary and [letting go](/letting-go) practice externalizes the open loop onto paper so you can set it down until your next scheduled work block.",
+    estimatedTime: "10 minutes",
+    difficulty: "Simple",
+    supplies: [
+      "Paper",
+      "Pen",
+      "Small bowl or envelope",
+      "Optional unlit [white candle](/candles/white) or [blue candle](/candles/blue)",
+    ],
+    substitutions: [
+      "No bowl or envelope? Fold the paper and tuck it into a closed drawer or under a book until morning.",
+      "No unlit candle? Set a sprig of [lavender](/herbs/lavender) or a small stone beside the bowl, or skip it entirely—no flame or smoke is required.",
+    ],
+    steps: [
+      {
+        title: "Write down the work concern",
+        detail: "Write down the work concern occupying your mind.",
+      },
+      {
+        title: "Name the next practical step",
+        detail:
+          "Write the next practical step and when you can realistically take it.",
+      },
+      {
+        title: "Contain the paper",
+        detail: "Fold the paper and place it in the bowl or envelope.",
+      },
+      {
+        title: "Speak the boundary",
+        detail: "Say: \"That belongs to tomorrow. This hour belongs to me.\"",
+      },
+      {
+        title: "Clear one work cue",
+        detail: "Put away one work-related object.",
+      },
+      {
+        title: "Mark your evening",
+        detail: "Begin an ordinary activity that marks the evening as your own.",
+      },
+    ],
+    reflectionPrompt:
+      "What after-hours work expectation am I still answering out of habit rather than genuine urgency?",
+    practicalAction:
+      "Set a specific boundary around nonessential after-hours work notifications where feasible.",
+    disclaimerNote:
+      "No flame, smoke, or supernatural outcome is promised or required. This is a practical evening boundary practice; adjust notification limits according to your real-world work obligations.",
+    relatedRituals: [
+      "leave-me-alone-protection",
+      "cut-the-cord",
+      "get-your-shit-together",
+    ],
+    relatedTarotSlug: "should-i-let-this-go",
+    seoTitle: "Stop Carrying Work Home: A Simple Evening Ritual",
+    seoDescription:
+      "A simple ritual for leaving the workday behind, setting a boundary around your evening and taking one real action to protect your time.",
     printableAvailable: false,
   },
 ];

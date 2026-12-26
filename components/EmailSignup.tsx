@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { trackEvent } from "@/lib/analytics";
 import { FourPointStar, TarotCornerFlourish } from "./OrnateFrames";
 import { CheckCircle2, Send } from "lucide-react";
@@ -23,8 +24,36 @@ export function EmailSignup() {
   return (
     <section
       aria-labelledby="email-signup-heading"
-      className="my-20 p-8 sm:p-12 md:p-14 rounded-2xl bg-gradient-to-b from-surface-elevated via-surface to-background border border-border-ornate relative overflow-hidden shadow-card-tarot max-w-4xl mx-auto text-center"
+      className="my-16 p-8 sm:p-12 md:p-14 rounded-2xl bg-gradient-to-b from-surface-elevated via-surface to-background border border-border-ornate relative overflow-hidden shadow-card-tarot max-w-6xl mx-auto text-center"
     >
+      {/* Flanking Occult Illustrations blended into section background */}
+      <div
+        aria-hidden="true"
+        className="hidden md:block absolute -left-4 lg:left-2 bottom-0 w-48 lg:w-60 h-48 lg:h-60 pointer-events-none select-none opacity-55 lg:opacity-70 mix-blend-lighten"
+      >
+        <Image
+          src="/images/newsletter-candles-crystals.webp"
+          alt=""
+          fill
+          sizes="(max-width: 1024px) 192px, 240px"
+          className="object-contain object-bottom"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-surface/90" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="hidden md:block absolute -right-4 lg:right-2 bottom-0 w-48 lg:w-60 h-48 lg:h-60 pointer-events-none select-none opacity-55 lg:opacity-70 mix-blend-lighten"
+      >
+        <Image
+          src="/images/newsletter-grimoire.webp"
+          alt=""
+          fill
+          sizes="(max-width: 1024px) 192px, 240px"
+          className="object-contain object-bottom"
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-surface/90" />
+      </div>
+
       {/* Corner Filigree */}
       <div className="absolute top-3 left-3 pointer-events-none opacity-50">
         <TarotCornerFlourish className="w-5 h-5 text-lavender-dim" />
@@ -50,19 +79,19 @@ export function EmailSignup() {
         <div className="space-y-1">
           <span className="text-xs font-mono uppercase tracking-ceremonial text-lavender-moon flex items-center justify-center gap-1.5">
             <FourPointStar className="w-2.5 h-2.5" />
-            <span>Occult Correspondence</span>
+            <span>Stay Connected</span>
             <FourPointStar className="w-2.5 h-2.5" />
           </span>
           <h2
             id="email-signup-heading"
             className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-bone tracking-wide"
           >
-            One useful ritual. Occasionally.
+            One useful ritual, occasionally.
           </h2>
         </div>
 
         <p className="text-bone-muted text-sm sm:text-base leading-relaxed font-sans">
-          No daily affirmations. No cosmic spam. Just a grounded practice dispatched when the world is being particularly chaotic.
+          Practical magic, new guides, and fresh rituals. No spam. Ever.
         </p>
 
         {submitted ? (

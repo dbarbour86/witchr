@@ -20,8 +20,11 @@ import {
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [libraryDropdownOpen, setLibraryDropdownOpen] = useState(false);
+  const [isSanctumMember, setIsSanctumMember] = useState<boolean | null>(null);
   const hamburgerButtonRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const lastHoverTime = useRef<number>(0);
   const pathname = usePathname();
 
   // Close menus on route change
@@ -29,6 +32,60 @@ export function Header() {
     setMobileMenuOpen(false);
     setLibraryDropdownOpen(false);
   }, [pathname]);
+
+  // Check Sanctum auth status gently for adaptive entry CTA label
+  useEffect(() => {
+    let active = true;
+    fetch("/api/sanctum/auth/status")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && data && typeof data.isMember === "boolean") {
+          setIsSanctumMember(data.isMember);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  const handleMouseEnter = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    if (!libraryDropdownOpen) {
+      lastHoverTime.current = Date.now();
+      setLibraryDropdownOpen(true);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    timeoutRef.current = setTimeout(() => {
+      setLibraryDropdownOpen(false);
+    }, 150);
+  };
+
+  const handleButtonClick = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    // If the menu was just opened by hover within the last 400ms, keep it open rather than toggling it shut
+    if (libraryDropdownOpen && Date.now() - lastHoverTime.current < 400) {
+      return;
+    }
+    setLibraryDropdownOpen((prev) => !prev);
+  };
 
   // Click outside listener for desktop Library dropdown
   useEffect(() => {
@@ -170,12 +227,12 @@ export function Header() {
           <div
             ref={dropdownRef}
             className="relative"
-            onMouseEnter={() => setLibraryDropdownOpen(true)}
-            onMouseLeave={() => setLibraryDropdownOpen(false)}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
           >
             <button
               type="button"
-              onClick={() => setLibraryDropdownOpen((prev) => !prev)}
+              onClick={handleButtonClick}
               aria-haspopup="true"
               aria-expanded={libraryDropdownOpen}
               className={`inline-flex items-center gap-1 py-2 text-xs uppercase tracking-wideDisplay font-mono transition-colors relative cursor-pointer ${
@@ -259,14 +316,14 @@ export function Header() {
           })}
         </nav>
 
-        {/* Desktop CTA (hidden on mobile) */}
+        {/* Desktop CTA (hidden on mobile): Sanctum Entry */}
         <div className="hidden md:flex items-center gap-4">
           <Link
-            href="/spell-finder"
+            href="/sanctum/chamber"
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs uppercase tracking-ceremonial font-mono font-semibold rounded-lg bg-surface-elevated hover:bg-surface-hover text-lavender-light border border-border-ornate hover:border-lavender hover:shadow-glow-purple transition-all duration-200 active:scale-[0.98]"
           >
-            <Sparkles className="w-3.5 h-3.5 text-lavender-moon" />
-            <span>Find a ritual</span>
+            <FourPointStar className="w-3 h-3 text-lavender-moon" />
+            <span>{isSanctumMember ? "Enter the Sanctum" : "Join the Sanctum"}</span>
           </Link>
         </div>
 

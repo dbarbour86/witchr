@@ -770,6 +770,77 @@ export const RITUALS: Ritual[] = [
       "A simple ritual for leaving the workday behind, setting a boundary around your evening and taking one real action to protect your time.",
     printableAvailable: false,
   },
+  {
+    slug: "clear-your-space",
+    title: "Clear Your Space Ritual",
+    category: "Protection",
+    hook: "Sometimes a room feels like everything that happened inside it is still sitting there. You don't need smoke, expensive tools or a complicated ceremony to reclaim your space.",
+    purpose:
+      "A physical and symbolic reset for a room after conflict, prolonged clutter or an unpleasant day.",
+    whatItsActuallyFor:
+      "This practice focuses on reclaiming your physical environment rather than trying to banish another person. Using plain water, a cloth, and deliberate tidying, it creates a clean baseline without smoke or open flames. For deeper context, see our [cleansing correspondence guide](/correspondences/cleansing); herbs like [rosemary](/herbs/rosemary) or an unlit [white candle](/candles/white) are purely optional symbolic references, never required materials.",
+    estimatedTime: "10 minutes",
+    difficulty: "Simple",
+    supplies: [
+      "A clean cloth",
+      "A small bowl of plain water",
+      "Paper and pen",
+      "Optional [clear quartz](/crystals/clear-quartz) or ordinary smooth stone",
+    ],
+    substitutions: [
+      "Water-sensitive or electronic surfaces? Use a dry cloth and keep plain water strictly away from electronics and delicate finishes.",
+      "No crystal? Omit the stone entirely or use an ordinary smooth pebble. Never place crystals into drinking water, and keep small stones away from children and pets.",
+      "No smoke or flames: No incense, essential oils, burning herbs, salt scattering, or chemical mixtures are needed. Optional [rosemary](/herbs/rosemary) or an unlit [white candle](/candles/white) may be kept nearby only as symbolic reminders.",
+    ],
+    steps: [
+      {
+        title: "Choose one room or small physical area",
+        detail:
+          "Choose one room or small physical area. Identify what you want to change about it.",
+      },
+      {
+        title: "Write your intention",
+        detail:
+          "Write one sentence describing how you want the space to function from now on.",
+      },
+      {
+        title: "Wipe one suitable surface",
+        detail:
+          "Use the cloth and plain water to wipe one suitable surface. Keep water away from electronics and water-sensitive materials.",
+      },
+      {
+        title: "Clear five items",
+        detail:
+          "Remove five unnecessary items or return them to their proper places.",
+      },
+      {
+        title: "Place your visual reminder",
+        detail:
+          "Place the optional stone beside your written intention as a visual reminder.",
+      },
+      {
+        title: "Close and commit",
+        detail:
+          "Close the ritual by reading the intention once and committing to maintain the space.",
+      },
+    ],
+    reflectionPrompt:
+      "What physical clutter or unresolved tension in this room can I clear today without waiting for a bigger ceremony?",
+    practicalAction:
+      "Complete one additional practical task that improves the room before the day ends—such as emptying the trash, changing the bedding, putting away clutter, or opening a window when conditions are safe.",
+    disclaimerNote:
+      "The default ritual is entirely smoke-free and flame-free. Use a dry cloth on sensitive surfaces, do not place crystals into drinking water, keep small objects away from children and pets, and do not assume any ritual removes dangerous substances, spirits, or medical conditions.",
+    relatedRituals: [
+      "new-beginning",
+      "leave-me-alone-protection",
+      "get-your-shit-together",
+    ],
+    relatedTarotSlug: "what-needs-my-attention",
+    seoTitle: "Clear Your Space: A Smoke-Free Cleansing Ritual",
+    seoDescription:
+      "Reclaim your space with a practical smoke-free cleansing ritual using everyday materials, symbolic intention and real-world action.",
+    printableAvailable: false,
+  },
 ];
 
 export function getRitualBySlug(slug: string): Ritual | undefined {

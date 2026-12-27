@@ -860,6 +860,16 @@ export const INTENT_CORRESPONDENCES: Record<string, IntentCorrespondenceData> = 
         sensoryAnchor: "Clear water in a sealed glass vessel charged under nocturnal skies",
         badge: "Lunar Renewal",
       },
+      {
+        name: "Clear Quartz",
+        slug: "clear-quartz",
+        url: "/crystals/clear-quartz",
+        categoryLabel: "Crystal",
+        role: "Clean-Slate Focus & Room Reset Marker",
+        howToUse:
+          "Return a wiped clear quartz point to a freshly tidied desk or altar as the final visual marker of a clean baseline.",
+        sensoryAnchor: "Transparent six-sided silicon dioxide point",
+      },
     ],
     symbols: [
       {
@@ -924,6 +934,16 @@ export const INTENT_CORRESPONDENCES: Record<string, IntentCorrespondenceData> = 
         howToUse:
           "Once a room is cleansed, establish a firm salt boundary so external chaos does not immediately re-enter.",
         sensoryAnchor: "Protective salt perimeter and firm verbal boundary",
+      },
+      {
+        name: "Clear Your Space: Smoke-Free Reset",
+        slug: "clear-your-space",
+        url: "/rituals/clear-your-space",
+        categoryLabel: "Ritual Working",
+        role: "Smoke-Free Room & Surface Reset",
+        howToUse:
+          "Use plain water, a clean cloth, and putting away five items to reclaim a room after conflict or prolonged clutter.",
+        sensoryAnchor: "Freshly wiped surface, clear floor, and written intention",
       },
     ],
     tools: [

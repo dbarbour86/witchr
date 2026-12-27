@@ -538,7 +538,8 @@ export default function CorrespondencesHubPage() {
                   <Link href="/candles/black" className="text-lavender-light hover:underline">Black</Link> (pre-cleanse)
                 </td>
                 <td className="p-4">
-                  <Link href="/ingredients/salt" className="text-lavender-light hover:underline">Coarse Salt</Link>, Vinegar, Clear quartz
+                  <Link href="/ingredients/salt" className="text-lavender-light hover:underline">Coarse Salt</Link>, Vinegar,{" "}
+                  <Link href="/crystals/clear-quartz" className="text-lavender-light hover:underline">Clear Quartz</Link>
                 </td>
                 <td className="p-4">
                   <Link href="/sigils#release" className="text-lavender-light hover:underline">Clean Cut</Link>, Deep Stillness, Open Gate

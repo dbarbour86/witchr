@@ -2004,7 +2004,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
       {
         label: "Common Pairings",
         value:
-          "[Black Candle](/candles/black) (dual balancing & shadow work), [Blue Candle](/candles/blue) (calm communication & emotional peace), [Coarse Salt](/ingredients/salt) (purification barrier), [Rosemary](/herbs/rosemary) (solar cleansing), [Lavender](/herbs/lavender) (tranquil peace), Clear quartz",
+          "[Black Candle](/candles/black) (dual balancing & shadow work), [Blue Candle](/candles/blue) (calm communication & emotional peace), [Coarse Salt](/ingredients/salt) (purification barrier), [Rosemary](/herbs/rosemary) (solar cleansing), [Lavender](/herbs/lavender) (tranquil peace), [Clear Quartz](/crystals/clear-quartz)",
       },
       {
         label: "Symbolic Key",
@@ -5599,6 +5599,18 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
         purpose:
           "Unites dense boundary protection and somatic grounding with contemplative discernment, balancing firm limits with open self-awareness.",
       },
+      {
+        name: "Purple Candle",
+        link: "/candles/purple",
+        purpose:
+          "Pairs amethyst's quiet crystalline focus with a steady contemplative flame for journaling, tarot reflection, and unhurried discernment.",
+      },
+      {
+        name: "Clear Quartz",
+        link: "/crystals/clear-quartz",
+        purpose:
+          "Pairs amethyst's contemplative depth with clear quartz's crisp, transparent focus for structured decision audits.",
+      },
     ],
     tryIt: {
       title: "The Ten-Minute Decision Clarity Audit",
@@ -6278,7 +6290,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
       {
         question: "What crystals pair well with rose quartz?",
         answer:
-          "Rose quartz pairs exceptionally well with black tourmaline for balancing compassion with strong boundaries, amethyst for mental clarity and thoughtful reflection, and clear quartz for amplifying intentional focus.",
+          "Rose quartz pairs exceptionally well with black tourmaline for balancing compassion with strong boundaries, amethyst for mental clarity and thoughtful reflection, and [clear quartz](/crystals/clear-quartz) for amplifying intentional focus.",
       },
       {
         question: "What is the difference between rose quartz and amethyst?",
@@ -7266,7 +7278,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
       {
         label: "Common Pairings",
         value:
-          "[White Candle](/candles/white) (clean-slate clarity), [Lavender](/herbs/lavender) (nervous-system calm), [Chamomile](/herbs/chamomile) (patient de-escalation)",
+          "[White Candle](/candles/white) (clean-slate clarity), [Purple Candle](/candles/purple) (intuition & contemplative discernment), [Lavender](/herbs/lavender) (nervous-system calm), [Chamomile](/herbs/chamomile) (patient de-escalation)",
       },
     ],
     correspondences: {
@@ -7364,6 +7376,12 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
         purpose:
           "Softens frustration and impatience, helping you listen clearly without escalating conflict.",
       },
+      {
+        name: "Purple Candle",
+        link: "/candles/purple",
+        purpose:
+          "Shifts from emotional cooling into deeper spiritual reflection, intuition, and examining assumptions.",
+      },
     ],
     faqs: [
       {
@@ -7407,6 +7425,418 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
     seoTitle: "Blue Candle Meaning in Witchcraft: Peace, Truth & Communication",
     seoDescription:
       "Learn what blue candles symbolize in witchcraft, including calm, honest communication and clarity, with correspondences and a simple practice.",
+  },
+  {
+    slug: "purple",
+    name: "Purple Candle",
+    h1: "Purple Candle Meaning in Witchcraft",
+    heroImage: {
+      src: "/images/purple-candle-witchcraft-hero.webp",
+      alt: "Purple and black screenprint illustration of a single purple ritual taper candle with steady flame and restrained occult accents",
+      width: 1344,
+      height: 756,
+    },
+    category: "candle",
+    categoryLabel: "Candle",
+    primaryIntent: "Intuition & Discernment",
+    routePrefix: "candles",
+    oneLiner:
+      "A candle color associated with intuition, contemplation, spiritual reflection, and personal discernment.",
+    quickAnswer:
+      "Purple candles symbolize intuition, contemplation, spiritual reflection, and personal discernment. Use them as a visual anchor for examining difficult questions, journaling through uncertainty, and checking your assumptions—without pretending to predict the future or claim supernatural powers.",
+    referenceTable: [
+      {
+        label: "Primary Associations",
+        value:
+          "Intuition, contemplation, spiritual reflection, personal discernment, quiet focus",
+      },
+      {
+        label: "Intentions",
+        value:
+          "Examining assumptions, tarot and journaling reflection, clarifying direction, evening wind-down",
+      },
+      {
+        label: "Elemental & Planetary Notes",
+        value:
+          "Varies across traditions (often linked with Air, Spirit, or Jupiter/Moon in modern color magic)",
+      },
+      {
+        label: "Common Shades",
+        value:
+          "Deep violet or plum (contemplation & depth), pale lavender (calm reflection & gentleness)",
+      },
+      {
+        label: "Common Pairings",
+        value:
+          "[Amethyst](/crystals/amethyst) (discernment & quiet focus), [Blue Candle](/candles/blue) (calm truth & communication), [White Candle](/candles/white) (clean-slate clarity)",
+      },
+    ],
+    correspondences: {
+      uses: [
+        "Intuition and quiet contemplation",
+        "Tarot and reflective journaling",
+        "Examining assumptions before a decision",
+        "Unhurried spiritual reflection",
+      ],
+      element: "Air / Spirit (varies by tradition)",
+      planet: "Jupiter / Moon (varies by tradition)",
+      colors: ["Deep Purple", "Violet", "Lavender"],
+      intentions: [
+        "Intuition & discernment",
+        "Spiritual reflection",
+        "Clarity of direction",
+        "Honest self-inquiry",
+      ],
+      symbolicAssociations: [
+        "Twilight threshold",
+        "Quiet discernment",
+        "Inward focus",
+        "Measured wisdom",
+      ],
+    },
+    traditionalLore: [
+      "Color-coded candle magic is primarily a modern folk and occult convention rather than an ancient grimoire rule; planetary and elemental associations for purple vary widely across traditions, with some lineages linking purple to Jupiter or the Moon and others aligning it with Air or Spirit.",
+      "Historically, purple dyes were rare and costly, which gave the color lasting associations with contemplation, study, and deliberate pause. In modern practice, practitioners use a purple candle simply as a cue to slow down and think clearly.",
+    ],
+    modernWitchrUse: [
+      "In Witchr's grounded practice, a purple candle does not grant psychic abilities, guarantee supernatural protection, or predict the future. Instead, it marks a deliberate pocket of quiet for [direction and honest inquiry](/direction).",
+      "Set an unlit, LED, or safely lit purple candle beside your notebook or tarot deck when you need to separate what you actually know from what you are assuming.",
+    ],
+    detailedSections: [
+      {
+        id: "meaning-and-symbolism",
+        title: "Purple Candle Meaning & Symbolism",
+        content: [
+          "Purple sits at the contemplative end of candle symbolism. Rather than pushing for fast external action, it represents stepping back to examine a situation with patience and discernment.",
+          "Planetary and elemental correspondences for purple vary across traditions—some modern systems pair it with Jupiter for wisdom and perspective, while others link it to the Moon, Air, or Spirit. Treat those attributions as optional symbolic framing rather than fixed rules.",
+        ],
+      },
+      {
+        id: "intuition-reflection",
+        title: "Intuition, Spiritual Reflection & Practical Applications",
+        content: [
+          "In practical terms, intuition is often quiet pattern recognition that gets drowned out by urgency and noise. A purple candle acts as a physical boundary around ten minutes of uninterrupted reflection.",
+        ],
+        subsections: [
+          {
+            title: "1. Examining Assumptions Before a Choice",
+            content: [
+              "Set a purple candle beside a blank page. Write the decision you are facing at the top, then list three assumptions you are treating as facts and check which ones actually have evidence.",
+            ],
+          },
+          {
+            title: "2. Tarot & Journaling Anchor",
+            content: [
+              "Place an unlit or LED purple candle near your reading cloth while working through a diagnostic spread such as [What Am I Avoiding?](/tarot/what-am-i-avoiding). Let the candle mark the boundary between distracted scrolling and honest journaling.",
+            ],
+          },
+          {
+            title: "3. Accessible Candle Substitutions",
+            content: [
+              "If you do not have a purple taper, a [White Candle](/candles/white) works as a traditional universal substitute, or you can use a flameless LED candle or an unlit purple candle with the exact same reflective focus.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "purple-vs-blue-white",
+        title: "Purple vs. Blue and White Candles",
+        content: [
+          "Choosing between purple, [blue](/candles/blue), and [white](/candles/white) comes down to what kind of clarity you need:",
+          "Purple Candle: Best for inward contemplation, spiritual reflection, tarot journaling, and questioning your own assumptions.",
+          "Blue Candle: Best for emotional cooling, patience, and preparing for honest conversations with another person.",
+          "White Candle: Best for a neutral clean slate, clearing mental static, and serving as an accessible universal substitute.",
+        ],
+      },
+    ],
+    pairings: [
+      {
+        name: "Amethyst",
+        link: "/crystals/amethyst",
+        purpose:
+          "Reinforces quiet discernment, steady attention, and unhurried reflection beside a purple candle.",
+      },
+      {
+        name: "Blue Candle",
+        link: "/candles/blue",
+        purpose:
+          "Pairs inward contemplation with calm, honest communication when reflection turns into conversation.",
+      },
+      {
+        name: "White Candle",
+        link: "/candles/white",
+        purpose:
+          "Adds clean-slate clarity or serves as a simple universal substitute if no purple candle is on hand.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What does a purple candle mean in witchcraft?",
+        answer:
+          "In modern witchcraft, a purple candle symbolizes intuition, contemplation, spiritual reflection, and personal discernment. It is used as a quiet visual anchor for examining difficult questions without claiming to predict the future.",
+      },
+      {
+        question: "What are purple candles used for?",
+        answer:
+          "Practitioners use purple candles for reflective journaling, tarot study, quiet evening wind-down, and auditing assumptions before making an important decision.",
+      },
+      {
+        question: "Can I use a purple candle during tarot readings?",
+        answer:
+          "Yes. Placing an unlit, LED, or safely lit purple candle beside your tarot spread helps mark a calm, focused space for honest self-inquiry.",
+      },
+      {
+        question: "What is the difference between purple and blue?",
+        answer:
+          "A purple candle focuses on inward contemplation, intuition, and spiritual reflection, whereas a blue candle focuses more on emotional cooling, peace, and honest communication with others.",
+      },
+      {
+        question: "Can a white candle replace a purple candle?",
+        answer:
+          "Yes. A plain white candle is the traditional universal substitute in folk and modern candle practice and works just as well when you do not have purple wax available.",
+      },
+      {
+        question: "Can I use an LED candle instead?",
+        answer:
+          "Yes. An LED flameless candle or an unlit purple candle provides the same visual focus without open-flame risk, making it ideal for apartments, desks, pets, or late-night journaling.",
+      },
+    ],
+    safetyNotes: [
+      "Never leave candles unattended: Extinguish any lit candle completely before leaving the room or going to sleep.",
+      "Use stable, heat-resistant holders: Burn tapers or pillars only in sturdy ceramic, glass, or metal holders on a flat, non-flammable surface.",
+      "Keep paper, herbs, and oils away from flames: Never dress burning candles with combustible botanicals, dried herbs, or flammable oils, and keep journals and tarot cards well clear of open flames.",
+      "LED and unlit alternatives: Flameless LED candles or unlit tapers are encouraged whenever open flames are impractical or unsafe around pets, children, or drafts.",
+    ],
+    tryIt: {
+      title: "Ten-minute assumption check",
+      instruction:
+        "Set an unlit or LED purple candle beside a notebook. Write down one question you have been circling, list two assumptions you are making about it, and write one small real-world check you can do tomorrow.",
+    },
+    relatedHubSlug: "direction",
+    relatedRitualSlugs: ["pick-a-damn-direction", "get-your-shit-together"],
+    seoTitle: "Purple Candle Meaning in Witchcraft: Uses & Symbolism",
+    seoDescription:
+      "Explore purple candle meaning in witchcraft, including intuition, spiritual reflection, symbolic correspondences and safe ritual uses.",
+  },
+  {
+    slug: "clear-quartz",
+    name: "Clear Quartz",
+    h1: "Clear Quartz in Witchcraft: Meaning, Properties & Uses",
+    heroImage: {
+      src: "/images/clear-quartz-witchcraft-specimen.webp",
+      alt: "Purple and black screenprint illustration of a pointed clear quartz crystal cluster with restrained occult accents",
+      width: 1344,
+      height: 756,
+    },
+    category: "crystal",
+    categoryLabel: "Crystal",
+    primaryIntent: "Clarity & Focus",
+    routePrefix: "crystals",
+    oneLiner:
+      "A transparent variety of silicon dioxide used in modern witchcraft to symbolize clarity, focused intention, and purposeful reflection.",
+    quickAnswer:
+      "Clear quartz is a transparent variety of quartz used in modern witchcraft to symbolize clarity, focused intention, and purposeful reflection. Its value in grounded practice is as a tangible reminder of what you intend to accomplish—not as a literal energy amplifier or medical tool.",
+    referenceTable: [
+      {
+        label: "Geological Identity",
+        value: "Silicon dioxide (SiO2), trigonal crystal system, Mohs hardness 7",
+      },
+      {
+        label: "Primary Associations",
+        value: "Clarity, focused intention, discernment, clean-slate reset, amplification symbolism",
+      },
+      {
+        label: "Intentions",
+        value: "Focused journaling, workspace clarity, tarot reflection, space reset",
+      },
+      {
+        label: "Elemental & Planetary Notes",
+        value: "Varies across traditions (often linked with Air, Spirit, or Sun/Moon in modern crystal lore)",
+      },
+      {
+        label: "Common Forms",
+        value: "Natural six-sided points, crystal clusters, tumbled stones, double-terminated points",
+      },
+      {
+        label: "Common Pairings",
+        value: "[Amethyst](/crystals/amethyst) (discernment), [Rose Quartz](/crystals/rose-quartz) (self-compassion), [Black Tourmaline](/crystals/black-tourmaline) (grounding boundaries), [White Candle](/candles/white) (clean-slate clarity)",
+      },
+    ],
+    correspondences: {
+      uses: [
+        "Focused journaling and study",
+        "Workspace intention-setting",
+        "Reflective tarot practice",
+        "Clearing and resetting a physical space",
+      ],
+      element: "Air / Spirit (varies by tradition)",
+      planet: "Sun / Moon (varies by tradition)",
+      colors: ["Clear", "Translucent White"],
+      intentions: [
+        "Mental clarity",
+        "Focused intention",
+        "Purposeful reflection",
+        "Clean-slate reset",
+      ],
+      symbolicAssociations: [
+        "Unclouded lens",
+        "Structured geometry",
+        "Amplification metaphor",
+        "Clear direction",
+      ],
+    },
+    traditionalLore: [
+      "Geologically, clear quartz (rock crystal) is crystalline silicon dioxide (SiO2) with a Mohs hardness of 7 and a six-sided trigonal structure. Historically, cultures across the Mediterranean, Europe, and Asia carved rock crystal into lenses, spheres, and vessels, admiring its transparency.",
+      "In modern 20th-century crystal lore, clear quartz became known as an 'all-purpose' or 'amplifying' stone. In Witchr's grounded perspective, amplification is a symbolic association—holding or seeing a clear crystal reminds your attention to stay sharp on one priority rather than scattering across ten.",
+    ],
+    modernWitchrUse: [
+      "Distinguishing geological fact from spiritual belief keeps practice honest: clear quartz exhibits piezoelectricity under mechanical pressure in electronics, but it does not emit measurable healing fields or amplify human thoughts like a radio tower.",
+      "Used practically, a clear quartz point or cluster on your desk or altar serves as a crisp tactile anchor for [direction and decision clarity](/direction) or [space cleansing resets](/correspondences/cleansing). When you touch or set it down, you are signaling to yourself to begin one deliberate task.",
+    ],
+    detailedSections: [
+      {
+        id: "geological-vs-symbolic",
+        title: "Geological Identity vs. Amplification Symbolism",
+        content: [
+          "Clear quartz is pure silicon dioxide (SiO2) forming six-sided prismatic points with vitreous luster. Because it is transparent and refracts light cleanly, modern witchcraft treats it as a visual metaphor for unclouded thinking and symbolic amplification.",
+          "Think of amplification symbolically rather than literally: placing clear quartz beside a written goal does not multiply cosmic energy, but it does keep your chosen intention visually prominent while you work.",
+        ],
+      },
+      {
+        id: "practical-applications",
+        title: "Five Practical Modern Applications",
+        content: [
+          "Keep clear quartz grounded in everyday habits and deliberate reflection:",
+        ],
+        subsections: [
+          {
+            title: "1. Focused Journaling",
+            content: [
+              "Set a clear quartz point at the top of your notebook before writing. Use it as a visual cue to write honestly about one specific problem rather than spiraling into vague worries.",
+            ],
+          },
+          {
+            title: "2. Workspace Intention-Setting",
+            content: [
+              "Keep a small cluster beside your monitor or planner. Each morning, touch the stone once as you pick your single top priority for the day.",
+            ],
+          },
+          {
+            title: "3. Altar Arrangements",
+            content: [
+              "Pair clear quartz with a [White Candle](/candles/white) on a clean surface to establish a simple, uncluttered visual centerpiece for reflection.",
+            ],
+          },
+          {
+            title: "4. Reflective Tarot Practice",
+            content: [
+              "Place clear quartz at the edge of your reading cloth during tarot spreads to mark a pause before drawing cards, reminding you to read what is actually in front of you.",
+            ],
+          },
+          {
+            title: "5. Clearing and Resetting a Physical Space",
+            content: [
+              "After tidying a room, opening a window, and wiping down surfaces (see our [cleansing guide](/correspondences/cleansing)), return your clear quartz specimen to its clean spot as the final marker of a fresh baseline.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "clear-quartz-comparison",
+        title: "Clear Quartz vs. Amethyst and Rose Quartz",
+        content: [
+          "All three belong to the quartz mineral family (SiO2), but each serves a distinct symbolic role:",
+          "Clear Quartz: Neutral, transparent clarity—best for sharp focus, goal reminders, and uncluttered reset.",
+          "Amethyst: Purple quartz tied to [quiet discernment](/crystals/amethyst), slowing down anxious loops, and contemplative evening reflection.",
+          "Rose Quartz: Pink quartz tied to [self-compassion](/crystals/rose-quartz), softening harsh self-criticism, and relational warmth.",
+          "For firm boundaries and heavy grounding, pair clear quartz with [Black Tourmaline](/crystals/black-tourmaline).",
+        ],
+      },
+    ],
+    pairings: [
+      {
+        name: "Amethyst",
+        link: "/crystals/amethyst",
+        purpose:
+          "Pairs clear quartz's sharp focus with amethyst's calm, unhurried discernment.",
+      },
+      {
+        name: "Rose Quartz",
+        link: "/crystals/rose-quartz",
+        purpose:
+          "Balances crisp mental clarity with self-compassion and gentler emotional pacing.",
+      },
+      {
+        name: "Black Tourmaline",
+        link: "/crystals/black-tourmaline",
+        purpose:
+          "Anchors clear quartz's bright clarity with dense, practical boundary grounding.",
+      },
+      {
+        name: "White Candle",
+        link: "/candles/white",
+        purpose:
+          "Creates a clean-slate altar pairing for resetting a desk or room after clutter or conflict.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What does clear quartz symbolize?",
+        answer:
+          "Clear quartz symbolizes mental clarity, focused intention, transparency, and purposeful reflection. In modern witchcraft, it serves as a tangible reminder of what you are choosing to prioritize.",
+      },
+      {
+        question: "What is clear quartz used for in witchcraft?",
+        answer:
+          "Practitioners use clear quartz for focused journaling, workspace intention-setting, uncluttered altar arrangements, reflective tarot practice, and marking a freshly reset room.",
+      },
+      {
+        question: "Does clear quartz amplify intentions?",
+        answer:
+          "Symbolically, yes; scientifically, no. Clear quartz does not emit or multiply measurable energy fields, but keeping a clear point beside your work acts as a steady visual cue that reinforces your own attention.",
+      },
+      {
+        question: "What crystals pair well with clear quartz?",
+        answer:
+          "Clear quartz pairs naturally with [Amethyst](/crystals/amethyst) for discernment, [Rose Quartz](/crystals/rose-quartz) for self-kindness, and [Black Tourmaline](/crystals/black-tourmaline) for grounded boundaries.",
+      },
+      {
+        question: "How do I safely clean clear quartz?",
+        answer:
+          "Rinse briefly with lukewarm tap water and dry with a soft cloth, or simply wipe dust off with a dry microfiber cloth. Avoid harsh chemicals, abrasive scrubbers, or prolonged soaking if the stone has matrix inclusions.",
+      },
+      {
+        question: "Can beginners use clear quartz?",
+        answer:
+          "Yes. Clear quartz is durable (Mohs 7), widely available, and requires no complicated rituals—setting a single stone on your desk while you journal or plan your day is enough.",
+      },
+      {
+        question: "Does clear quartz have proven healing properties?",
+        answer:
+          "No. There is no scientific evidence that clear quartz cures illnesses, alters medical outcomes, or treats psychological conditions. Use it solely as a reflective focus tool alongside proper healthcare when needed.",
+      },
+    ],
+    safetyNotes: [
+      "No Crystal Elixirs or Ingestion: Never ingest crystals, chips, or mineral powders, and do not soak stones in drinking water.",
+      "Avoid Mineral Dust & Sharp Edges: Natural quartz points and broken clusters can have sharp edges; never sand or crush quartz without respiratory protection against silica dust.",
+      "Child & Pet Safety: Keep small tumbled stones and points out of reach of children and pets to prevent choking or swallowing hazards.",
+      "Sunlight & Fire Risk: Do not leave transparent spheres or curved clear quartz specimens in strong direct sunlight near flammable curtains, papers, or wood, as curved surfaces can concentrate light and heat.",
+      "Not Medical or Psychological Treatment: Clear quartz does not diagnose, treat, or cure any physical or mental health condition.",
+    ],
+    tryIt: {
+      title: "One stone, one priority",
+      instruction:
+        "Place a clear quartz point at the top of a blank sheet of paper. Write the single most important task or question for today beneath it, and leave your phone in another room for 15 minutes while you address it.",
+    },
+    relatedHubSlug: "direction",
+    relatedRitualSlugs: [
+      "new-beginning",
+      "clear-your-space",
+      "pick-a-damn-direction",
+    ],
+    seoTitle: "Clear Quartz in Witchcraft: Meaning, Properties & Uses",
+    seoDescription:
+      "Discover clear quartz meaning in witchcraft, symbolic correspondences, practical ritual uses, safe handling and crystal pairings.",
   },
 ];
 

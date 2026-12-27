@@ -331,9 +331,9 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
       "Grieve, Maud. A Modern Herbal (1931).",
       "Cunningham, Scott. Cunningham's Encyclopedia of Magical Herbs (1985).",
     ],
-    seoTitle: "Rosemary in Witchcraft: Protection & Mental Clarity",
+    seoTitle: "Rosemary in Witchcraft: Magical Properties & Uses",
     seoDescription:
-      "Rosemary is the all-purpose herb of folk magic, traditionally used for boundary protection, space cleansing, and mental clarity.",
+      "Discover rosemary's magical properties, spiritual meaning and uses in witchcraft, including protection, cleansing, mental clarity and practical rituals.",
   },
   {
     slug: "basil",

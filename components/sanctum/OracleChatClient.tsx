@@ -18,6 +18,7 @@ import {
   Shield,
   Layers,
   Flame,
+  AlertCircle,
 } from "lucide-react";
 import type { OracleChatMessage, OracleSuggestedAction, OracleConversationOutput } from "@/lib/sanctum/oracle/types";
 import { ORACLE_PENDING_INQUIRY_KEY } from "@/lib/sanctum/oracle/types";
@@ -116,6 +117,7 @@ export function OracleChatClient() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const [guestLimitReached, setGuestLimitReached] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -226,7 +228,7 @@ export function OracleChatClient() {
   // Scroll to bottom on new message
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isLoading, guestLimitReached]);
+  }, [messages, isLoading, guestLimitReached, errorMessage]);
 
   const handleSendMessage = async (
     textToSend?: string,
@@ -262,7 +264,16 @@ export function OracleChatClient() {
     } catch {}
 
     setInputText("");
+    setErrorMessage(null);
     setIsLoading(true);
+
+    const restorePreviousMessages = () => {
+      setInputText(content);
+      setMessages(activeMessages);
+      try {
+        localStorage.setItem(targetStorageKey, JSON.stringify(activeMessages));
+      } catch {}
+    };
 
     try {
       // Prepare history payload for API (up to last 10 prior messages before current inquiry)
@@ -289,26 +300,58 @@ export function OracleChatClient() {
         }),
       });
 
-      if (res.status === 403) {
-        // Guest limit reached: preserve the submitted text in inputText
-        setInputText(content);
-
-        // Remove the unanswered userMessage from chat view so an orphaned question does not linger
-        setMessages((prev) => {
-          const reverted = prev.filter((m) => m.id !== userMessageId);
-          try {
-            localStorage.setItem(targetStorageKey, JSON.stringify(reverted));
-          } catch {}
-          return reverted;
-        });
-
-        setGuestLimitReached(true);
-        refreshAuth();
-        return;
-      }
-
       if (!res.ok) {
-        throw new Error(`Oracle server response: ${res.status}`);
+        const errorPayload = await res.json().catch(() => null);
+        const errorCode =
+          (typeof errorPayload?.code === "string" && errorPayload.code) ||
+          (typeof errorPayload?.error?.code === "string" && errorPayload.error.code) ||
+          null;
+
+        restorePreviousMessages();
+
+        if (errorCode === "GUEST_IP_LIMIT_EXCEEDED") {
+          if (!user) {
+            setGuestLimitReached(true);
+            setErrorMessage(
+              "You have reached the guest consultation limit for this network. Sign in or create an account to continue."
+            );
+          } else {
+            setErrorMessage("Rate limit reached. Please wait a moment and try again.");
+          }
+          refreshAuth();
+          return;
+        }
+
+        if (errorCode === "CONCURRENT_REQUEST_BLOCKED") {
+          setErrorMessage(
+            "A previous consultation is still in progress. Please wait a moment and try again."
+          );
+          return;
+        }
+
+        if (res.status === 403 && !user) {
+          setGuestLimitReached(true);
+          setErrorMessage(
+            "Your free guest preview has been used. Sign in or create an account to continue."
+          );
+          refreshAuth();
+          return;
+        }
+
+        if (res.status === 429) {
+          setErrorMessage("Too many requests right now. Please wait a moment and try again.");
+          return;
+        }
+
+        if (res.status >= 500) {
+          setErrorMessage(
+            "The Oracle service is temporarily unavailable. Please try again in a moment."
+          );
+          return;
+        }
+
+        setErrorMessage("Unable to complete your request right now. Please try again.");
+        return;
       }
 
       const json = await res.json();
@@ -340,28 +383,10 @@ export function OracleChatClient() {
       refreshAuth();
     } catch (err) {
       console.error("[Oracle Chat] Consultation error:", err);
-
-      // Deterministic client fallback if network fails
-      const fallbackEntry: ChatEntry = {
-        id: `oracle-fallback-${Date.now()}`,
-        role: "oracle",
-        content:
-          "The ambient currents in the chamber waver, yet the core inquiry remains clear: every friction you face is diagnostic. When noise crowds out intuition, return your attention to your physical body, breathe, and name what is immediately within your sovereignty. What is one concrete reality you can control in this exact hour?",
-        suggestedAction: null,
-        timestamp: new Date().toISOString(),
-      };
-
-      setMessages((prev) => {
-        const hasUserMessage = prev.some(
-          (m) => m.id === userMessageId || (m.role === "user" && m.content === content)
-        );
-        const base = hasUserMessage ? prev : [...prev, userMessage];
-        const updated = trimDialoguePreservingPairs([...base, fallbackEntry], MAX_HISTORY_MESSAGES);
-        try {
-          localStorage.setItem(targetStorageKey, JSON.stringify(updated));
-        } catch {}
-        return updated;
-      });
+      restorePreviousMessages();
+      setErrorMessage(
+        "Unable to reach the Oracle. Please check your connection and try again."
+      );
     } finally {
       setIsLoading(false);
       setTimeout(() => inputRef.current?.focus(), 100);
@@ -373,6 +398,7 @@ export function OracleChatClient() {
     setMessages([INITIAL_ORACLE_MESSAGE]);
     setInputText("");
     setGuestLimitReached(false);
+    setErrorMessage(null);
   };
 
   const handleCopyMessage = async (entry: ChatEntry) => {
@@ -565,6 +591,18 @@ export function OracleChatClient() {
 
           <div ref={messagesEndRef} />
         </div>
+
+        {/* Inline Error Message */}
+        {errorMessage && (
+          <div
+            role="alert"
+            aria-live="assertive"
+            className="flex items-start gap-2.5 px-4 py-3 rounded-xl border border-red-500/40 bg-red-950/30 text-red-200 text-xs sm:text-sm font-sans leading-relaxed"
+          >
+            <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
 
         {/* Guest Preview Invitation Card OR Follow-up Composer */}
         {shouldShowGuestInvitation ? (

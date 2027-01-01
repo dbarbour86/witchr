@@ -1729,7 +1729,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
     oneLiner:
       "The premier ceremonial tool of decisive closure, terminating energetic drains, absorbing heavy discord, and enforcing unbreachable privacy.",
     quickAnswer:
-      "In witchcraft, black candles are used for boundary protection, cord-cutting, absorbing negative emotional energy, and marking final closure. Far from representing malevolence, the color black symbolizes the fertile void, light absorption, and absolute privacy. Burning a black candle acts like an energetic sponge, drawing in discord, neutralizing toxic projections, and signaling a definitive end to draining situations.",
+      "In witchcraft, black candles are used for boundary protection, cord-cutting, releasing negative emotional tension, and marking final closure. Far from representing malevolence, the color black symbolizes the fertile void, light absorption, and absolute privacy. In traditional spiritual symbolism, lighting a black candle represents drawing a firm line against discord, letting go of toxic projections, and signaling a definitive end to draining situations.",
     referenceTable: [
       {
         label: "Primary Associations",
@@ -1792,7 +1792,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
     },
     traditionalLore: [
       "In color magic and Western ceremonial traditions, black corresponds to Saturn—the planetary ruler of boundaries, limitation, time, discipline, and endings. While popular culture often associates black candles with dark magic, historical folk magicians viewed black candles as defensive shields.",
-      "Black absorbs the entire visible light spectrum. Symbolically, a black candle acts like an energetic sponge, drawing in discord, heavy grief, and harmful projections, then burning them down to inert carbon and ash.",
+      "Black absorbs the entire visible light spectrum. Symbolically, a black candle represents drawing in discord, heavy grief, and harmful projections so you can release them.",
     ],
     modernWitchrUse: [
       "A black candle is Witchr’s signature instrument when you have had enough. It is the visual exclamation point at the end of a relationship, an expired job, or months of accommodating someone else's emotional chaos.",
@@ -1805,7 +1805,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
         title: "What Does a Black Candle Mean in Witchcraft?",
         content: [
           "Few tools in modern occultism carry as much sensationalized baggage as the black candle. Hollywood horror films and moral panics have long framed black wax as a prop for curses, malevolence, or spiritual ruin. In genuine historical folk magic and modern witchcraft, however, the black candle is one of the most revered and purely defensive instruments on the altar.",
-          "To understand the black candle, one must look at the physics of color: white reflects all visible light frequencies, whereas black absorbs them entirely. Symbolically and energetically, a black candle functions as a cosmic sponge. It draws in chaotic, toxic, and discordant energetic vibrations, trapping them within the wax and converting them into inert heat, soot, and ash.",
+          "To understand the black candle, one must look at the symbolism of color: white reflects visible light, whereas black absorbs it. In traditional spiritual symbolism, a black candle serves as a boundary anchor—representing the containment and release of chaotic or discordant tension while your attention rests on the flame, without claiming any literal physical absorption of emotional energy.",
           "Astrologically and ceremonially, black is ruled by Saturn—the ancient planetary intelligence of limits, boundaries, structure, time, and inevitable conclusions. Saturn represents the winter soil resting in silent darkness before spring seeds can germinate. A black candle does not create destruction; it honors the sacred necessity of endings, giving practitioners the psychological permission to declare: 'This chapter is finished.'",
         ],
       },
@@ -1815,7 +1815,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
         content: [
           "When you light a black candle, you engage several powerful psychological and metaphysical principles:",
           "**The Velvet Cloak of Privacy:** Just as night conceals the landscape, a black candle draws an energetic veil of discretion around your thoughts, projects, and personal life. It stops invasive individuals from peering into your emotional business.",
-          "**Absorption of Discord & Negativity:** When a home or workplace is thick with hostility, spite, or grief, black wax acts as a psychic filter. It absorbs the toxic projections and psychic static that leave you feeling hollowed out.",
+          "**Symbolism of Releasing Discord:** When a home or workplace feels heavy with hostility, spite, or grief, black wax serves as a symbolic filter—a visual reminder to let go of toxic projections rather than carrying them yourself.",
           "**Decisive Severance & Cord-Cutting:** In cord-cutting rituals, black candles represent the surgical blade. They burn through expired emotional contracts, codependent habits, and parasitic attachments that you have outgrown.",
           "**Void Meditation & Rest:** The dark flame encourages practitioners to enter the 'fertile void.' It quiets overstimulated nervous systems, offering a serene, womb-like stillness where anxious thoughts can dissolve.",
         ],
@@ -1830,7 +1830,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
           {
             title: "1. Protection & Warding Against Malice",
             content: [
-              "Black candles are the premier tool for defensive warding. Burning a black candle at your entryway or altar sets up a protective barrier that absorbs ill-intent, envy, and unsolicited judgment before it crosses your threshold.",
+              "Black candles are a classic tool for defensive warding. Lighting a black candle at your altar or entryway establishes a symbolic boundary—a deliberate reminder that ill-intent, envy, and unsolicited judgment do not belong in your space.",
               "When combined with [coarse salt](/ingredients/salt), it forms an unbreachable perimeter that reminds you that other people's chaos does not belong to you.",
             ],
           },
@@ -1843,7 +1843,7 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
           {
             title: "3. Cord-Cutting & Terminating Access",
             content: [
-              "When you need to sever energetic ties with someone who refuses to respect your limits, black candles anchor the ritual. Carving their name or dynamic into the wax and burning it to completion gives your subconscious a definitive visual anchor that access has been revoked.",
+              "When you need to sever energetic ties with someone who refuses to respect your limits, black candles anchor the ritual. Carving the dynamic into the wax and burning the candle safely within the manufacturer's burn limits gives your mind a clear visual anchor that access has been revoked.",
             ],
           },
           {
@@ -1861,8 +1861,8 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
           "Follow these practical steps to safely prepare a black candle for ritual work:",
           "**1. Select Your Size:** For single-session rituals, choose a 4-inch chime/spell mini-taper (burns in 20–30 minutes) so the working completes in one sitting. For long-term room warding, choose a thick pillar candle.",
           "**2. Inscribe with Direction:** Using an iron pin, nail, or athame, carve your intention into the wax. When banishing, severing, or removing something, carve downward from the wick toward the base—directing the energy down and away from you.",
-          "**3. Anoint Downward:** Apply a few drops of olive oil, stroking downward away from the wick. Roll the oiled candle lightly in crushed [rosemary](/herbs/rosemary) for clarity or [coarse salt](/ingredients/salt) for containment.",
-          "**4. Safe Disposal:** Allow the candle to burn down completely in a heatproof ceramic dish. Once cooled, gather the residual wax and discard it in your outdoor trash bin, symbolizing that the matter has left your home.",
+          "**3. Keep Herbs and Oils Off Candles:** Do not coat or roll candles in dried herbs or flammable oils before lighting or while burning. Instead, place dried [rosemary](/herbs/rosemary) or [coarse salt](/ingredients/salt) in a separate dish beside the candle holder, well away from the flame.",
+          "**4. Follow Burn Limits & Extinguish Safely:** Never leave a burning candle unattended, and do not burn candles completely down. Follow the candle manufacturer's safe burn limits, extinguish the flame safely before the wax reaches the holder, and discard cooled wax remnants in your trash bin.",
         ],
       },
     ],
@@ -1917,12 +1917,12 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
       {
         question: "How does a black candle absorb negativity?",
         answer:
-          "Metaphysically, black acts like an energetic vacuum. It draws in erratic, chaotic emotional frequencies from the room. As the flame melts the wax, that gathered tension is consumed through heat into inert carbon, clearing the mental atmosphere.",
+          "In traditional spiritual symbolism, black represents absorbing tension and marking closure. Physically and scientifically, a burning candle simply consumes wax to produce heat and light—it does not pull measurable emotional energy out of a room. Its practical value comes from giving your attention a quiet focal point while you reflect and set real-world boundaries.",
       },
       {
         question: "What does it mean if a black candle pops or burns fast?",
         answer:
-          "From a practical perspective, popping and rapid burning are usually caused by air drafts, water on the wick, or burning dry herbal dressings. Energetically, practitioners view rapid burns as swift resolution, and popping flames as chaotic emotional currents releasing.",
+          "From a practical perspective, popping and rapid burning are caused by air drafts, moisture on the wick, or wick length and wax composition. Symbolically, some practitioners treat a brisk burn as a cue for swift closure, while others rely strictly on physical causes and keep wicks trimmed to 1/4 inch.",
       },
       {
         question: "How do you dispose of black candle remains after a spell?",
@@ -1931,7 +1931,8 @@ export const CORRESPONDENCES: CorrespondenceItem[] = [
       },
     ],
     safetyNotes: [
-      "Fire Safety: Never leave an open flame unattended. Black chime candles burn fast and hot; always burn them in dedicated fireproof ceramic, cast-iron, or stone candle holders on a flat, heat-resistant surface.",
+      "Fire Safety & Burn Limits: Never leave a burning candle unattended, and never burn a candle completely down. Always follow the candle manufacturer's safe burn limits, trim wicks to 1/4 inch, and extinguish the flame safely in a dedicated fireproof ceramic, cast-iron, or stone holder on a flat, heat-resistant surface.",
+      "No Herb or Oil Coatings: Do not coat or dress candles with dried herbs, botanicals, or flammable oils before lighting or while burning, as they can ignite and cause dangerous flare-ups. Keep herbs and oils in a separate dish well away from open flames.",
       "Wax Staining: Black candle dyes contain intense carbon pigments that can permanently stain tablecloths, raw wood, and porous stone. Always place a protective dish beneath the holder.",
       "Draft Prevention: Keep burning candles away from open windows, AC vents, curtains, and curious pets to prevent flare-ups.",
       "Real-World Action Accompaniment: Magic reinforces physical action. If you burn a black candle to end a toxic dynamic, you must follow through in daily life by blocking phone numbers, holding limits, or taking necessary practical steps.",

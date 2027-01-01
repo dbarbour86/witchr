@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { getCorrespondencesByCategory } from "@/content/correspondences";
 import {
   JsonLd,
@@ -142,72 +143,91 @@ export default function CrystalsHubPage() {
           {crystals.map((item) => (
             <article
               key={item.slug}
-              className="tarot-frame p-6 sm:p-7 rounded-2xl bg-surface border border-border-ornate flex flex-col justify-between hover:border-lavender/60 hover:shadow-card-tarot transition-all duration-300 group relative overflow-hidden"
+              className="tarot-frame rounded-2xl bg-surface border border-border-ornate flex flex-col hover:border-lavender/60 hover:shadow-card-tarot transition-all duration-300 group relative overflow-hidden"
             >
-              <div className="absolute top-2.5 right-2.5 pointer-events-none opacity-20 group-hover:opacity-60 transition-opacity">
+              <div className="absolute top-2.5 right-2.5 z-10 pointer-events-none opacity-30 group-hover:opacity-70 transition-opacity">
                 <TarotCornerFlourish className="w-4 h-4 text-lavender-moon rotate-90" />
               </div>
 
-              <div className="space-y-4">
-                {/* Meta Badges */}
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-[11px] font-mono uppercase tracking-ceremonial px-2.5 py-0.5 rounded bg-surface-elevated border border-border-highlight text-lavender-moon font-medium">
-                    {item.primaryIntent}
-                  </span>
-                  {item.correspondences.element && (
-                    <span className="text-[11px] font-mono text-bone-dim uppercase tracking-wider">
-                      {item.correspondences.element} · {item.correspondences.planet || "Earth"}
+              {/* Featured Crystal Specimen Artwork */}
+              {item.heroImage?.src && (
+                <div className="relative w-full aspect-[16/9] overflow-hidden bg-black border-b border-border-subtle/70 shrink-0">
+                  <Image
+                    src={item.heroImage.src}
+                    alt={item.heroImage.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-surface/75 via-transparent to-transparent pointer-events-none"
+                  />
+                </div>
+              )}
+
+              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                <div className="space-y-4">
+                  {/* Meta Badges */}
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="text-[11px] font-mono uppercase tracking-ceremonial px-2.5 py-0.5 rounded bg-surface-elevated border border-border-highlight text-lavender-moon font-medium">
+                      {item.primaryIntent}
                     </span>
-                  )}
-                </div>
+                    {item.correspondences.element && (
+                      <span className="text-[11px] font-mono text-bone-dim uppercase tracking-wider">
+                        {item.correspondences.element} · {item.correspondences.planet || "Earth"}
+                      </span>
+                    )}
+                  </div>
 
-                {/* Title & One-Liner */}
-                <div>
-                  <h3 className="font-display text-2xl font-bold text-bone group-hover:text-lavender-light transition-colors tracking-wide">
-                    <Link
-                      href={`/crystals/${item.slug}`}
-                      className="focus:outline-none focus:underline"
-                    >
-                      {item.name}
-                    </Link>
-                  </h3>
-                  <p className="text-xs font-mono text-lavender-dim uppercase tracking-wider pt-0.5">
-                    {item.h1 || `${item.name} in Witchcraft`}
+                  {/* Title & One-Liner */}
+                  <div>
+                    <h3 className="font-display text-2xl font-bold text-bone group-hover:text-lavender-light transition-colors tracking-wide">
+                      <Link
+                        href={`/crystals/${item.slug}`}
+                        className="focus:outline-none focus:underline"
+                      >
+                        {item.name}
+                      </Link>
+                    </h3>
+                    <p className="text-xs font-mono text-lavender-dim uppercase tracking-wider pt-0.5">
+                      {item.h1 || `${item.name} in Witchcraft`}
+                    </p>
+                  </div>
+
+                  <p className="text-sm text-bone-muted leading-relaxed font-sans line-clamp-3">
+                    {item.oneLiner}
                   </p>
+
+                  {/* Top Uses Quick List */}
+                  <div className="pt-2 border-t border-border-subtle/60 space-y-1.5">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-bone-dim block">
+                      Core Applications:
+                    </span>
+                    <ul className="space-y-1 text-xs text-bone font-sans">
+                      {item.correspondences.uses.slice(0, 3).map((use, uIdx) => (
+                        <li key={uIdx} className="flex items-start gap-1.5">
+                          <span className="text-lavender-moon font-mono text-[10px] mt-0.5">
+                            ✦
+                          </span>
+                          <span className="line-clamp-1">{use}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
-                <p className="text-sm text-bone-muted leading-relaxed font-sans line-clamp-3">
-                  {item.oneLiner}
-                </p>
-
-                {/* Top Uses Quick List */}
-                <div className="pt-2 border-t border-border-subtle/60 space-y-1.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-bone-dim block">
-                    Core Applications:
-                  </span>
-                  <ul className="space-y-1 text-xs text-bone font-sans">
-                    {item.correspondences.uses.slice(0, 3).map((use, uIdx) => (
-                      <li key={uIdx} className="flex items-start gap-1.5">
-                        <span className="text-lavender-moon font-mono text-[10px] mt-0.5">
-                          ✦
-                        </span>
-                        <span className="line-clamp-1">{use}</span>
-                      </li>
-                    ))}
-                  </ul>
+                {/* Card Footer Link */}
+                <div className="pt-6 mt-4 border-t border-border-subtle/40">
+                  <Link
+                    href={`/crystals/${item.slug}`}
+                    className="inline-flex items-center justify-between w-full text-xs font-mono uppercase tracking-ceremonial font-semibold text-lavender hover:text-lavender-light transition-colors py-2 min-h-[44px]"
+                    aria-label={`Read full witchcraft guide for ${item.name}`}
+                  >
+                    <span>Read Full Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </Link>
                 </div>
-              </div>
-
-              {/* Card Footer Link */}
-              <div className="pt-6 mt-4 border-t border-border-subtle/40">
-                <Link
-                  href={`/crystals/${item.slug}`}
-                  className="inline-flex items-center justify-between w-full text-xs font-mono uppercase tracking-ceremonial font-semibold text-lavender hover:text-lavender-light transition-colors py-2 min-h-[44px]"
-                  aria-label={`Read full witchcraft guide for ${item.name}`}
-                >
-                  <span>Read Full Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </Link>
               </div>
             </article>
           ))}

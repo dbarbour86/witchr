@@ -13,6 +13,7 @@ import {
   Layers,
   Leaf,
   Flame,
+  Gem,
   Compass,
   BookOpen,
 } from "lucide-react";
@@ -156,6 +157,12 @@ export function Header() {
       href: "/candles",
       desc: "Color meanings & flame focus",
       icon: <Flame className="w-4 h-4 text-amber-300" />,
+    },
+    {
+      name: "Crystals",
+      href: "/crystals",
+      desc: "Crystal meanings & ritual correspondences",
+      icon: <Gem className="w-4 h-4 text-lavender-light" />,
     },
     {
       name: "Correspondences",
@@ -400,7 +407,9 @@ export function Header() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  {libraryItems.slice(0, 5).map((item) => (
+                  {libraryItems
+                    .filter((item) => !item.highlight)
+                    .map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
@@ -424,6 +433,8 @@ export function Header() {
                           ? "Botanicals"
                           : item.name === "Candles"
                           ? "Flame Lore"
+                          : item.name === "Crystals"
+                          ? "Crystal Meanings"
                           : item.name === "Correspondences"
                           ? "Intents"
                           : "Foundations"}

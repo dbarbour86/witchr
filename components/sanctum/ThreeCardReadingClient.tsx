@@ -17,6 +17,8 @@ import {
 } from "@/lib/sanctum/storage";
 import { recordSanctumActivity } from "@/lib/sanctum/progression";
 import { recordSanctumTestEvent } from "@/lib/sanctum/test-events";
+import { useSanctumAuth } from "@/lib/supabase/auth-context";
+import { syncSaveGrimoireEntry, type GrimoireUiSyncState } from "@/lib/sanctum/grimoire-cloud";
 import { SanctumCardBack } from "@/components/sanctum/SanctumCardBack";
 import { SanctumCardFace } from "@/components/sanctum/SanctumCardFace";
 import { FourPointStar, CelestialDivider, GrimoireStar, TarotCornerFlourish } from "@/components/OrnateFrames";
@@ -24,6 +26,12 @@ import { MoonPhaseStrip } from "@/components/sanctum/SanctumSymbols";
 import { Compass, BookOpen, Check, RefreshCw, ArrowRight, Printer, Sparkles, Eye } from "lucide-react";
 
 export function ThreeCardReadingClient() {
+  const { user } = useSanctumAuth();
+  const activeUserIdRef = useRef<string | null>(user?.id ?? null);
+  useEffect(() => {
+    activeUserIdRef.current = user?.id ?? null;
+  }, [user?.id]);
+
   const [question, setQuestion] = useState("");
   const [isDrawing, setIsDrawing] = useState(false);
   const [isSynthesizing, setIsSynthesizing] = useState(false);
@@ -31,6 +39,8 @@ export function ThreeCardReadingClient() {
   const [cards, setCards] = useState<[SanctumTarotCard, SanctumTarotCard, SanctumTarotCard] | null>(null);
   const [reading, setReading] = useState<SanctumThreeCardReading | null>(null);
   const [isSaved, setIsSaved] = useState(false);
+  const [syncState, setSyncState] = useState<GrimoireUiSyncState>("idle");
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [oracleSource, setOracleSource] = useState<"oracle-ai" | "written-tradition">("written-tradition");
   const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
 
@@ -301,12 +311,27 @@ export function ThreeCardReadingClient() {
     }, 120);
   };
 
-  // Save completed reading to Grimoire archival ledger
-  const handleSaveToGrimoire = () => {
+  // Save completed reading to Grimoire archival ledger (immediate local save + account cloud sync)
+  const handleSaveToGrimoire = async () => {
     if (!reading) return;
     saveReadingToGrimoire(reading);
     recordSanctumTestEvent("three_card_saved");
     setIsSaved(true);
+    setSyncMessage(null);
+
+    const targetUserId = user?.id;
+    if (!targetUserId) {
+      setSyncState("pending_local");
+      return;
+    }
+
+    setSyncState("saving");
+    const syncRes = await syncSaveGrimoireEntry(reading, targetUserId, {
+      isAccountStillActive: () => activeUserIdRef.current === targetUserId,
+    });
+    if (activeUserIdRef.current !== targetUserId) return;
+    setSyncState(syncRes.uiState);
+    setSyncMessage(syncRes.message || null);
   };
 
   // Reset to begin another reading
@@ -316,6 +341,8 @@ export function ThreeCardReadingClient() {
     setReading(null);
     setRevealedIndex(-1);
     setIsSaved(false);
+    setSyncState("idle");
+    setSyncMessage(null);
     setIsDrawing(false);
     setIsSynthesizing(false);
     setOracleSource("written-tradition");
@@ -662,28 +689,55 @@ export function ThreeCardReadingClient() {
 
           {/* Bottom Actions */}
           <div className="pt-5 border-t border-purple-900/40 flex flex-wrap items-center justify-between gap-3 print:hidden">
-            <button
-              type="button"
-              onClick={handleSaveToGrimoire}
-              disabled={isSaved}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-all ${
-                isSaved
-                  ? "bg-purple-950/80 text-purple-300 border border-purple-600/50 cursor-default"
-                  : "sanctum-btn-electric"
-              }`}
-            >
-              {isSaved ? (
-                <>
-                  <Check className="w-3.5 h-3.5" />
-                  <span>Saved to Grimoire</span>
-                </>
-              ) : (
-                <>
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Save to Grimoire</span>
-                </>
+            <div className="flex flex-col gap-1">
+              <button
+                type="button"
+                onClick={handleSaveToGrimoire}
+                disabled={syncState === "saving" || (isSaved && syncState === "saved_to_account")}
+                className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-all ${
+                  isSaved && syncState === "saved_to_account"
+                    ? "bg-purple-950/80 text-purple-300 border border-purple-600/50 cursor-default"
+                    : "sanctum-btn-electric"
+                }`}
+              >
+                {syncState === "saving" ? (
+                  <>
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    <span>Saving...</span>
+                  </>
+                ) : isSaved && syncState === "saved_to_account" ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Saved to account</span>
+                  </>
+                ) : isSaved && syncState === "pending_local" ? (
+                  <>
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>Saved on this device; sync pending</span>
+                  </>
+                ) : isSaved && syncState === "failed" ? (
+                  <>
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>Sync failed</span>
+                  </>
+                ) : isSaved ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Saved to Grimoire</span>
+                  </>
+                ) : (
+                  <>
+                    <BookOpen className="w-3.5 h-3.5" />
+                    <span>Save to Grimoire</span>
+                  </>
+                )}
+              </button>
+              {syncMessage && (syncState === "failed" || syncState === "pending_local") && (
+                <span role="alert" className="text-[11px] font-mono text-purple-300/80">
+                  {syncMessage}
+                </span>
               )}
-            </button>
+            </div>
 
             <div className="flex items-center gap-2">
               <button

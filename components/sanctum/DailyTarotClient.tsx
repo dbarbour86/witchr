@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useSanctumAuth } from "@/lib/supabase/auth-context";
+import { syncSaveGrimoireEntry, type GrimoireUiSyncState } from "@/lib/sanctum/grimoire-cloud";
 import {
   SanctumTarotCard,
   getRandomSanctumTarotCard,
@@ -26,11 +28,19 @@ import { MoonPhaseStrip } from "@/components/sanctum/SanctumSymbols";
 import { Sparkles, BookOpen, Check, RefreshCw, Compass, ArrowRight, ArrowLeft, Printer } from "lucide-react";
 
 export function DailyTarotClient() {
+  const { user } = useSanctumAuth();
+  const activeUserIdRef = useRef<string | null>(user?.id ?? null);
+  useEffect(() => {
+    activeUserIdRef.current = user?.id ?? null;
+  }, [user?.id]);
+
   const [mounted, setMounted] = useState(false);
   const [reading, setReading] = useState<SanctumDailyReading | null>(null);
   const [card, setCard] = useState<SanctumTarotCard | null>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
+  const [syncState, setSyncState] = useState<GrimoireUiSyncState>("idle");
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [devMessage, setDevMessage] = useState<string | null>(null);
 
   // Hydration-safe initial check for today's reading and reset listener
@@ -123,12 +133,27 @@ export function DailyTarotClient() {
     }, 1100);
   };
 
-  // Handle saving reading to Grimoire
-  const handleSaveToGrimoire = () => {
+  // Handle saving reading to Grimoire (immediate local save + account cloud sync)
+  const handleSaveToGrimoire = async () => {
     if (!reading) return;
     saveReadingToGrimoire(reading);
     recordSanctumTestEvent("daily_tarot_saved", reading.cardName);
     setIsSaved(true);
+    setSyncMessage(null);
+
+    const targetUserId = user?.id;
+    if (!targetUserId) {
+      setSyncState("pending_local");
+      return;
+    }
+
+    setSyncState("saving");
+    const syncRes = await syncSaveGrimoireEntry(reading, targetUserId, {
+      isAccountStillActive: () => activeUserIdRef.current === targetUserId,
+    });
+    if (activeUserIdRef.current !== targetUserId) return;
+    setSyncState(syncRes.uiState);
+    setSyncMessage(syncRes.message || null);
   };
 
   // Development-only reset handler
@@ -398,28 +423,55 @@ export function DailyTarotClient() {
 
               {/* Actions Footer */}
               <div className="pt-5 border-t border-purple-900/40 flex flex-wrap items-center justify-between gap-3 print:hidden">
-                <button
-                  type="button"
-                  onClick={handleSaveToGrimoire}
-                  disabled={isSaved}
-                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-all ${
-                    isSaved
-                      ? "bg-purple-950/80 text-purple-300 border border-purple-600/50 cursor-default"
-                      : "sanctum-btn-electric"
-                  }`}
-                >
-                  {isSaved ? (
-                    <>
-                      <Check className="w-3.5 h-3.5" />
-                      <span>Saved to Grimoire</span>
-                    </>
-                  ) : (
-                    <>
-                      <BookOpen className="w-3.5 h-3.5" />
-                      <span>Save to Grimoire</span>
-                    </>
+                <div className="flex flex-col gap-1">
+                  <button
+                    type="button"
+                    onClick={handleSaveToGrimoire}
+                    disabled={syncState === "saving" || (isSaved && syncState === "saved_to_account")}
+                    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-mono text-xs uppercase tracking-wider font-bold transition-all ${
+                      isSaved && syncState === "saved_to_account"
+                        ? "bg-purple-950/80 text-purple-300 border border-purple-600/50 cursor-default"
+                        : "sanctum-btn-electric"
+                    }`}
+                  >
+                    {syncState === "saving" ? (
+                      <>
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                        <span>Saving...</span>
+                      </>
+                    ) : isSaved && syncState === "saved_to_account" ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Saved to account</span>
+                      </>
+                    ) : isSaved && syncState === "pending_local" ? (
+                      <>
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>Saved on this device; sync pending</span>
+                      </>
+                    ) : isSaved && syncState === "failed" ? (
+                      <>
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>Sync failed</span>
+                      </>
+                    ) : isSaved ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Saved to Grimoire</span>
+                      </>
+                    ) : (
+                      <>
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>Save to Grimoire</span>
+                      </>
+                    )}
+                  </button>
+                  {syncMessage && (syncState === "failed" || syncState === "pending_local") && (
+                    <span role="alert" className="text-[11px] font-mono text-purple-300/80">
+                      {syncMessage}
+                    </span>
                   )}
-                </button>
+                </div>
 
                 <div className="flex items-center gap-2">
                   <button

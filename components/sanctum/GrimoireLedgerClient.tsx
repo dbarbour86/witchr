@@ -8,10 +8,24 @@ import {
   SanctumDailyReading,
   SanctumThreeCardReading,
   SanctumWorkingRecord,
+  SANCTUM_STORAGE_KEYS,
   getGrimoireEntries,
   deleteGrimoireEntry,
   clearGrimoire,
 } from "@/lib/sanctum/storage";
+import { getAccountScopedKey } from "@/lib/sanctum/account-storage";
+import { useSanctumAuth } from "@/lib/supabase/auth-context";
+import {
+  fetchCloudAccountState,
+  fetchCloudGrimoireEntries,
+  fetchCloudGrimoireTombstones,
+  saveCloudGrimoireEntry,
+  deleteCloudGrimoireEntry,
+  clearCloudGrimoire,
+  getGrimoireSyncMeta,
+  saveGrimoireSyncMeta,
+  reconcileGrimoireEntries,
+} from "@/lib/sanctum/grimoire-cloud";
 import { recordSanctumTestEvent } from "@/lib/sanctum/test-events";
 import {
   SanctumTarotCard,
@@ -168,6 +182,12 @@ function resolveTarotCard(idOrSlug?: string): SanctumTarotCard | undefined {
 }
 
 export function GrimoireLedgerClient() {
+  const { user, isLoading: authLoading } = useSanctumAuth();
+  const activeUserIdRef = useRef<string | null>(user?.id ?? null);
+  useEffect(() => {
+    activeUserIdRef.current = user?.id ?? null;
+  }, [user?.id]);
+
   const [mounted, setMounted] = useState(false);
   const [entries, setEntries] = useState<SanctumGrimoireReading[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<GrimoireCategory>("ALL");
@@ -176,6 +196,9 @@ export function GrimoireLedgerClient() {
   const [sortDropdownOpen, setSortDropdownOpen] = useState(false);
   const [marksExpanded, setMarksExpanded] = useState(false);
   const [ledgerError, setLedgerError] = useState<string | null>(null);
+  const [cloudStatus, setCloudStatus] = useState<"idle" | "syncing" | "synced" | "pending" | "error">("idle");
+  const [cloudMessage, setCloudMessage] = useState<string | null>(null);
+  const [isMutatingCloud, setIsMutatingCloud] = useState(false);
 
   // Modal / Detail state
   const [activeEntry, setActiveEntry] = useState<SanctumGrimoireReading | null>(null);
@@ -189,11 +212,18 @@ export function GrimoireLedgerClient() {
   const modalRef = useRef<HTMLDivElement | null>(null);
   const sortMenuRef = useRef<HTMLDivElement | null>(null);
 
-  // Hydration-safe initial load and storage update listeners
+  // Account-scoped initial load, cloud synchronization, and storage update listeners
   useEffect(() => {
+    if (authLoading) return;
+
+    const currentUserId = user?.id ?? null;
+    activeUserIdRef.current = currentUserId;
+    const isStillActive = () => activeUserIdRef.current === currentUserId;
+
+    // Immediately show ONLY the active account's local entries (never expose another account's cache)
     try {
-      const records = getGrimoireEntries();
-      setEntries(records);
+      const localRecords = getGrimoireEntries(currentUserId);
+      setEntries(localRecords);
       setLedgerError(null);
       recordSanctumTestEvent("grimoire_opened");
     } catch (err) {
@@ -203,12 +233,137 @@ export function GrimoireLedgerClient() {
       setMounted(true);
     }
 
+    const syncWithCloud = async () => {
+      if (!currentUserId) {
+        setCloudStatus("idle");
+        setCloudMessage(null);
+        return;
+      }
+
+      setCloudStatus("syncing");
+      setCloudMessage(null);
+
+      const opts = { isAccountStillActive: isStillActive };
+      const [stateRes, entriesRes, tombsRes] = await Promise.all([
+        fetchCloudAccountState(currentUserId, opts),
+        fetchCloudGrimoireEntries(currentUserId, opts),
+        fetchCloudGrimoireTombstones(currentUserId, opts),
+      ]);
+
+      if (!isStillActive()) return;
+
+      if (!stateRes.ok || !entriesRes.ok || !tombsRes.ok) {
+        if (
+          (!stateRes.ok && stateRes.status === "account_changed") ||
+          (!entriesRes.ok && entriesRes.status === "account_changed") ||
+          (!tombsRes.ok && tombsRes.status === "account_changed")
+        ) {
+          return;
+        }
+        const errText =
+          (!stateRes.ok && stateRes.error) ||
+          (!entriesRes.ok && entriesRes.error) ||
+          (!tombsRes.ok && tombsRes.error) ||
+          "Unable to reach cloud Grimoire.";
+        setCloudStatus("pending");
+        setCloudMessage(`Showing saved entries on this device; cloud sync pending (${errText})`);
+        return;
+      }
+
+      const localRecords = getGrimoireEntries(currentUserId);
+      const meta = getGrimoireSyncMeta(currentUserId);
+      const tombSet = new Set(tombsRes.tombstones.map((t) => t.entryId));
+
+      const reconciled = await reconcileGrimoireEntries({
+        localEntries: localRecords,
+        cloudEntries: entriesRes.entries,
+        tombstonedEntryIds: tombSet,
+        clearGeneration: stateRes.state.clearGeneration,
+        clearedAt: stateRes.state.clearedAt,
+        pendingMeta: meta.pending,
+      });
+
+      if (!isStillActive()) return;
+
+      // Remove tombstoned/cleared local entries from account-scoped pending metadata
+      for (const removedId of reconciled.removedLocalIds) {
+        delete meta.pending[removedId];
+      }
+
+      // Upload valid unsynced local entries using their ORIGINAL preserved clear_generation
+      let hadUploadFailure = false;
+      for (const item of reconciled.toUpload) {
+        const upRes = await saveCloudGrimoireEntry(
+          item.entry,
+          currentUserId,
+          item.clearGeneration,
+          opts
+        );
+        if (!isStillActive()) return;
+
+        if (upRes.ok) {
+          delete meta.pending[item.entry.id];
+        } else if (upRes.status === "stale_clear_generation" || upRes.status === "cleared_before") {
+          meta.pending[item.entry.id] = {
+            clearGeneration: item.clearGeneration,
+            status: "stale",
+            lastError: upRes.error,
+          };
+          hadUploadFailure = true;
+        } else if (upRes.status === "tombstoned") {
+          delete meta.pending[item.entry.id];
+        } else {
+          meta.pending[item.entry.id] = {
+            clearGeneration: item.clearGeneration,
+            status: "pending",
+            lastError: upRes.error,
+          };
+          hadUploadFailure = true;
+        }
+      }
+
+      meta.clearGeneration = stateRes.state.clearGeneration;
+      meta.clearedAt = stateRes.state.clearedAt;
+      saveGrimoireSyncMeta(currentUserId, meta);
+
+      // Persist reconciled cache strictly under the active account's key
+      const accountKey = getAccountScopedKey(SANCTUM_STORAGE_KEYS.GRIMOIRE_READINGS, currentUserId);
+      try {
+        localStorage.setItem(accountKey, JSON.stringify(reconciled.mergedEntries));
+      } catch {}
+
+      setEntries(reconciled.mergedEntries);
+
+      const conflictCount =
+        reconciled.staleLocalIds.length + reconciled.unknownGenerationLocalIds.length;
+
+      if (conflictCount > 0) {
+        setCloudStatus("error");
+        setCloudMessage(
+          reconciled.unknownGenerationLocalIds.length > 0
+            ? `${conflictCount} local entr${conflictCount === 1 ? "y was" : "ies were"} kept on this device without auto-uploading because this Grimoire was previously cleared and the original sync generation could not be verified.`
+            : `${reconciled.staleLocalIds.length} local entr${reconciled.staleLocalIds.length === 1 ? "y was" : "ies were"} saved before a Grimoire clear and kept locally without re-uploading.`
+        );
+      } else if (hadUploadFailure) {
+        setCloudStatus("pending");
+        setCloudMessage("Some entries are saved on this device; sync pending.");
+      } else {
+        setCloudStatus("synced");
+        setCloudMessage(null);
+      }
+    };
+
+    syncWithCloud();
+
     const handleUpdate = () => {
       try {
-        setEntries(getGrimoireEntries());
+        setEntries(getGrimoireEntries(activeUserIdRef.current));
         setLedgerError(null);
       } catch (err) {
         console.error("Grimoire update error:", err);
+      }
+      if (activeUserIdRef.current) {
+        syncWithCloud();
       }
     };
 
@@ -218,7 +373,7 @@ export function GrimoireLedgerClient() {
       window.removeEventListener("sanctum:grimoire-updated", handleUpdate);
       window.removeEventListener("focus", handleUpdate);
     };
-  }, []);
+  }, [authLoading, user?.id]);
 
   // Close sort dropdown when clicking outside
   useEffect(() => {
@@ -309,7 +464,7 @@ export function GrimoireLedgerClient() {
   };
 
   const refreshEntries = () => {
-    setEntries(getGrimoireEntries());
+    setEntries(getGrimoireEntries(activeUserIdRef.current));
   };
 
   // Derive real category counts from actual stored records
@@ -435,22 +590,76 @@ export function GrimoireLedgerClient() {
     return dailyEntries.length + threeCardEntries.length + ritualEntries.length + otherEntries.length;
   }, [selectedCategory, dailyEntries, threeCardEntries, ritualEntries, otherEntries]);
 
-  // Confirm and execute single entry deletion
-  const handleConfirmDelete = () => {
-    if (!entryToDelete) return;
-    deleteGrimoireEntry(entryToDelete.id);
-    if (activeEntry?.id === entryToDelete.id) {
+  // Confirm and execute single entry deletion (requires cloud confirmation when signed in)
+  const handleConfirmDelete = async () => {
+    if (!entryToDelete || isMutatingCloud) return;
+    const targetEntry = entryToDelete;
+    const targetUserId = user?.id ?? null;
+
+    if (targetUserId) {
+      setIsMutatingCloud(true);
+      setCloudMessage(null);
+      const delRes = await deleteCloudGrimoireEntry(targetEntry.id, targetUserId, {
+        isAccountStillActive: () => activeUserIdRef.current === targetUserId,
+      });
+      setIsMutatingCloud(false);
+
+      if (activeUserIdRef.current !== targetUserId) return;
+
+      if (!delRes.ok) {
+        setCloudStatus("error");
+        setCloudMessage(`Delete failed: ${delRes.error} The entry remains in your Grimoire.`);
+        setEntryToDelete(null);
+        return;
+      }
+
+      const meta = getGrimoireSyncMeta(targetUserId);
+      delete meta.pending[targetEntry.id];
+      saveGrimoireSyncMeta(targetUserId, meta);
+    }
+
+    deleteGrimoireEntry(targetEntry.id, targetUserId);
+    if (activeEntry?.id === targetEntry.id) {
       setActiveEntry(null);
     }
     setEntryToDelete(null);
     refreshEntries();
   };
 
-  // Confirm and execute full ledger purge
-  const handleConfirmPurge = () => {
-    clearGrimoire();
+  // Confirm and execute full ledger purge (requires cloud confirmation when signed in)
+  const handleConfirmPurge = async () => {
+    if (isMutatingCloud) return;
+    const targetUserId = user?.id ?? null;
+
+    if (targetUserId) {
+      setIsMutatingCloud(true);
+      setCloudMessage(null);
+      const clearRes = await clearCloudGrimoire(targetUserId, {
+        isAccountStillActive: () => activeUserIdRef.current === targetUserId,
+      });
+      setIsMutatingCloud(false);
+
+      if (activeUserIdRef.current !== targetUserId) return;
+
+      if (!clearRes.ok) {
+        setCloudStatus("error");
+        setCloudMessage(`Clear failed: ${clearRes.error} Your Grimoire entries were preserved.`);
+        setShowPurgeModal(false);
+        return;
+      }
+
+      saveGrimoireSyncMeta(targetUserId, {
+        clearGeneration: clearRes.clearGeneration,
+        clearedAt: clearRes.clearedAt,
+        pending: {},
+      });
+    }
+
+    clearGrimoire(targetUserId);
     setActiveEntry(null);
     setShowPurgeModal(false);
+    setCloudStatus(targetUserId ? "synced" : "idle");
+    setCloudMessage(null);
     refreshEntries();
   };
 
@@ -513,6 +722,21 @@ export function GrimoireLedgerClient() {
     <div className="w-full space-y-6">
       {/* Explicit Legacy Browser Practice Import Banner */}
       <SanctumLegacyImportBanner />
+
+      {/* Subtle Cloud Sync Status / Error Message */}
+      {cloudMessage && (
+        <div
+          role={cloudStatus === "error" ? "alert" : "status"}
+          aria-live="polite"
+          className={`px-4 py-2.5 rounded-xl border text-xs font-mono leading-relaxed print:hidden ${
+            cloudStatus === "error"
+              ? "bg-red-950/30 border-red-500/40 text-red-200"
+              : "bg-[#120624]/90 border-purple-800/60 text-purple-200"
+          }`}
+        >
+          {cloudMessage}
+        </div>
+      )}
 
       {/* =====================================================================
           1. COMPACT INTRO PANEL: MY GRIMOIRE & VAULT ACTIVE

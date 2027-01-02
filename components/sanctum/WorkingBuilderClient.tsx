@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useSanctumAuth } from "@/lib/supabase/auth-context";
+import { syncSaveGrimoireEntry, type GrimoireUiSyncState } from "@/lib/sanctum/grimoire-cloud";
 import {
   SANCTUM_INTENTIONS,
   SANCTUM_INGREDIENT_CATALOG,
@@ -53,6 +55,11 @@ type WizardStep = 1 | 2 | 3;
 
 export function WorkingBuilderClient() {
   const searchParams = useSearchParams();
+  const { user } = useSanctumAuth();
+  const activeUserIdRef = useRef<string | null>(user?.id ?? null);
+  useEffect(() => {
+    activeUserIdRef.current = user?.id ?? null;
+  }, [user?.id]);
 
   // Wizard state: 1: Intention, 2: Ingredients, 3: Your Ritual
   const [currentStep, setCurrentStep] = useState<WizardStep>(1);
@@ -72,6 +79,8 @@ export function WorkingBuilderClient() {
   // Synthesis & Result state
   const [workingResult, setWorkingResult] = useState<WorkingEngineResult | null>(null);
   const [isSaved, setIsSaved] = useState(false);
+  const [syncState, setSyncState] = useState<GrimoireUiSyncState>("idle");
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [isSynthesizing, setIsSynthesizing] = useState(false);
   const [workingSource, setWorkingSource] = useState<"oracle-ai" | "written-tradition">("written-tradition");
   const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
@@ -266,7 +275,7 @@ export function WorkingBuilderClient() {
   };
 
   // Save generated ritual to Grimoire ledger
-  const handleSaveToGrimoire = () => {
+  const handleSaveToGrimoire = async () => {
     if (!workingResult?.working) return;
     const w = workingResult.working;
     const today = getTodayLocalDateString();
@@ -297,6 +306,21 @@ export function WorkingBuilderClient() {
     saveReadingToGrimoire(record);
     recordSanctumTestEvent("working_saved", record.title);
     setIsSaved(true);
+    setSyncMessage(null);
+
+    const targetUserId = user?.id;
+    if (!targetUserId) {
+      setSyncState("pending_local");
+      return;
+    }
+
+    setSyncState("saving");
+    const syncRes = await syncSaveGrimoireEntry(record, targetUserId, {
+      isAccountStillActive: () => activeUserIdRef.current === targetUserId,
+    });
+    if (activeUserIdRef.current !== targetUserId) return;
+    setSyncState(syncRes.uiState);
+    setSyncMessage(syncRes.message || null);
   };
 
   const handlePrint = () => {
@@ -1047,28 +1071,55 @@ export function WorkingBuilderClient() {
                           <span>Print</span>
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={handleSaveToGrimoire}
-                          disabled={isSaved}
-                          className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-serif text-xs sm:text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${
-                            isSaved
-                              ? "bg-purple-950 border border-purple-500/60 text-purple-300 opacity-90 cursor-default"
-                              : "bg-gradient-to-r from-purple-600 via-purple-500 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 border border-purple-300/60 text-white shadow-[0_0_16px_rgba(168,85,247,0.5)] active:scale-[0.98]"
-                          }`}
-                        >
-                          {isSaved ? (
-                            <>
-                              <Check className="w-4 h-4 text-emerald-400" />
-                              <span>Saved to Grimoire</span>
-                            </>
-                          ) : (
-                            <>
-                              <BookOpen className="w-4 h-4" />
-                              <span>Save to Grimoire</span>
-                            </>
+                        <div className="flex flex-col items-end gap-1">
+                          <button
+                            type="button"
+                            onClick={handleSaveToGrimoire}
+                            disabled={syncState === "saving" || (isSaved && syncState === "saved_to_account")}
+                            className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-serif text-xs sm:text-sm font-bold tracking-wider uppercase transition-all cursor-pointer ${
+                              isSaved && syncState === "saved_to_account"
+                                ? "bg-purple-950 border border-purple-500/60 text-purple-300 opacity-90 cursor-default"
+                                : "bg-gradient-to-r from-purple-600 via-purple-500 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 border border-purple-300/60 text-white shadow-[0_0_16px_rgba(168,85,247,0.5)] active:scale-[0.98]"
+                            }`}
+                          >
+                            {syncState === "saving" ? (
+                              <>
+                                <Sparkles className="w-4 h-4 animate-spin" />
+                                <span>Saving...</span>
+                              </>
+                            ) : isSaved && syncState === "saved_to_account" ? (
+                              <>
+                                <Check className="w-4 h-4 text-emerald-400" />
+                                <span>Saved to account</span>
+                              </>
+                            ) : isSaved && syncState === "pending_local" ? (
+                              <>
+                                <BookOpen className="w-4 h-4" />
+                                <span>Saved on this device; sync pending</span>
+                              </>
+                            ) : isSaved && syncState === "failed" ? (
+                              <>
+                                <BookOpen className="w-4 h-4" />
+                                <span>Sync failed</span>
+                              </>
+                            ) : isSaved ? (
+                              <>
+                                <Check className="w-4 h-4 text-emerald-400" />
+                                <span>Saved to Grimoire</span>
+                              </>
+                            ) : (
+                              <>
+                                <BookOpen className="w-4 h-4" />
+                                <span>Save to Grimoire</span>
+                              </>
+                            )}
+                          </button>
+                          {syncMessage && (syncState === "failed" || syncState === "pending_local") && (
+                            <span role="alert" className="text-[11px] font-mono text-purple-300/80 text-right">
+                              {syncMessage}
+                            </span>
                           )}
-                        </button>
+                        </div>
                       </div>
                     </div>
                   </article>

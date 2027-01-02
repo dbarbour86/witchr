@@ -103,6 +103,71 @@ export function detectTimingCue(text?: string): TimingCue {
 }
 
 /**
+ * Detects explicit flame-free constraints from intention or additional context.
+ */
+function isFlameFreeRequest(text?: string): boolean {
+  if (!text) return false;
+  return /\b(flame[- ]?free|no[- ]?flames?|without[- ]?flames?|no[- ]?candles?|without[- ]?candles?|no[- ]?fire|fire[- ]?free|unlit)\b/i.test(
+    text
+  );
+}
+
+/**
+ * Detects explicit smoke-free constraints from intention or additional context.
+ */
+function isSmokeFreeRequest(text?: string): boolean {
+  if (!text) return false;
+  return /\b(smoke[- ]?free|no[- ]?smoke|without[- ]?smoke|no[- ]?burn(?:ing)?|don'?t burn|do not burn|unburned)\b/i.test(
+    text
+  );
+}
+
+function isPaperItem(name: string): boolean {
+  return /\b(paper|notebook|journal|index card|notecard|cardstock|parchment|sticky note|note pad|notepad)\b/i.test(
+    name
+  );
+}
+
+function isWritingTool(name: string): boolean {
+  return /\b(pen|pencil|marker|sharpie|stylus|quill|chalk)\b/i.test(name);
+}
+
+/**
+ * Builds a natural, grammatically correct ritual title that avoids double articles
+ * and awkward verb constructions (e.g. "A RITUAL FOR I WANT TO..." or "A RITUAL FOR A...").
+ */
+function buildRitualTitle(
+  effectiveIntention: SanctumIntentionKey,
+  customIntention?: string
+): string {
+  const raw = customIntention?.trim().replace(/[.!?]+$/g, "").replace(/\s+/g, " ");
+  if (!raw) {
+    return `A RITUAL FOR ${effectiveIntention.toUpperCase()}`;
+  }
+
+  let title: string;
+  if (/^(?:a\s+)?ritual\s+(?:for|to)\s+/i.test(raw)) {
+    title = raw.toUpperCase();
+  } else if (/^(?:i want to|i need to|i'd like to|help me)\s+/i.test(raw)) {
+    const rest = raw.replace(/^(?:i want to|i need to|i'd like to|help me)\s+/i, "").trim();
+    title = rest ? `A RITUAL TO ${rest.toUpperCase()}` : `A RITUAL FOR ${effectiveIntention.toUpperCase()}`;
+  } else if (/^to\s+/i.test(raw)) {
+    title = `A RITUAL ${raw.toUpperCase()}`;
+  } else if (/^(?:a|an|the)\s+/i.test(raw)) {
+    title = `RITUAL FOR ${raw.toUpperCase()}`;
+  } else {
+    title = `A RITUAL FOR ${raw.toUpperCase()}`;
+  }
+
+  if (title.length > 100) {
+    const shortened = title.slice(0, 100).replace(/\s+\S*$/, "");
+    title = shortened.length >= 10 ? shortened : `A RITUAL FOR ${effectiveIntention.toUpperCase()}`;
+  }
+
+  return title;
+}
+
+/**
  * Maps custom intention phrases to nearest relevant primary intent category for correspondence checks.
  * Explicit timing cues prevent morning intentions from being misrouted to sleep/bedtime categories.
  */
@@ -216,6 +281,8 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
   }
 
   const timingCue = detectTimingCue(customIntention);
+  const flameFree = isFlameFreeRequest(customIntention);
+  const smokeFree = isSmokeFreeRequest(customIntention);
   const effectiveIntention = resolveEffectiveIntention(intention, customIntention);
   const intentionMeta = SANCTUM_INTENTIONS.find((i) => i.key === effectiveIntention);
 
@@ -311,9 +378,15 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
 
     // Safe custom ingredient: integrate into working if there is room, or list in leftOut if workspace full
     if (chosenCatalogItems.length + integratedCustoms.length < 5) {
+      let role = "Serves as a personalized physical emblem grounding your sovereign focus.";
+      if (isPaperItem(clean)) {
+        role = "Serves as a practical writing surface to put your intention, reflection, or next concrete step into plain words.";
+      } else if (isWritingTool(clean)) {
+        role = "Serves as a practical writing tool to record your intention, boundary, or next step in your own hand.";
+      }
       integratedCustoms.push({
         name: clean,
-        role: "Serves as a personalized physical emblem grounding your sovereign focus.",
+        role,
       });
       unmappedCustoms.push(clean);
     } else {
@@ -334,40 +407,82 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
     ...chosenCatalogItems.map((item) => ({
       name: item.name,
       correspondence: item.symbolicMeaning,
-      reason: item.roleDescription[effectiveIntention] || "Anchors the physical foundation of the working.",
+      reason: item.roleDescription[effectiveIntention] || "Anchors the physical foundation of the ritual.",
     })),
-    ...integratedCustoms.map((ic) => ({
-      name: ic.name,
-      correspondence: "Personal physical anchor and tactile focal point.",
-      reason: ic.role,
-    })),
+    ...integratedCustoms.map((ic) => {
+      let correspondence = "Personal physical anchor and tactile focal point.";
+      if (isPaperItem(ic.name)) {
+        correspondence = "Practical writing surface for clarifying intention and reflection.";
+      } else if (isWritingTool(ic.name)) {
+        correspondence = "Practical writing tool for articulating focus and next steps.";
+      }
+      return {
+        name: ic.name,
+        correspondence,
+        reason: ic.role,
+      };
+    }),
   ];
 
   // 7. Dynamic ritual title & description
-  const displayTitle = customIntention?.trim()
-    ? `A RITUAL FOR ${customIntention.trim().toUpperCase()}`
-    : `A RITUAL FOR ${effectiveIntention.toUpperCase()}`;
+  const displayTitle = buildRitualTitle(effectiveIntention, customIntention);
 
   const intentionStatement = customIntention?.trim()
     ? `An intentional ritual formulated to address “${customIntention.trim()}” through grounded symbolic practice.`
     : `An intentional ritual formulated for ${intentionMeta?.description.toLowerCase() || effectiveIntention.toLowerCase()}.`;
 
+  // Classify actual materials in use
+  const hasSalt = chosenCatalogItems.some((i) => i.id === "salt");
+  const hasHerb = chosenCatalogItems.some((i) => i.category === "herb");
+  const hasWater = chosenCatalogItems.some((i) => i.id === "water");
+  const hasBayLeaf = chosenCatalogItems.some((i) => i.id === "bay_leaf");
+  const hasFireHazard = chosenCatalogItems.some((i) => i.isFireHazard);
+  const hasActiveFlame = hasFireHazard && !flameFree && !smokeFree;
+  const hasIngestibleRiskItem = chosenCatalogItems.some(
+    (i) => i.id !== "water" && !i.isFireHazard
+  );
+
+  const paperCustoms = integratedCustoms.filter((c) => isPaperItem(c.name));
+  const writingToolCustoms = integratedCustoms.filter(
+    (c) => !isPaperItem(c.name) && isWritingTool(c.name)
+  );
+  const otherCustoms = integratedCustoms.filter(
+    (c) => !isPaperItem(c.name) && !isWritingTool(c.name)
+  );
+  const hasPaper = paperCustoms.length > 0;
+  const hasWritingTool = writingToolCustoms.length > 0;
+  const needsContainmentDish =
+    chosenCatalogItems.some((i) => i.id !== "water" && !i.isFireHazard) ||
+    otherCustoms.length > 0;
+
   // 8. Generate Preparation Steps (Distinguishing selected ingredients from household tools)
   const preparation: string[] = [
     "Clear your immediate physical counter or table of unrelated clutter, wrappers, and devices.",
     `Selected ingredients (modest quantities): ${youWillNeed.join(", ")}.`,
-    "Supporting household tools: A shallow dish, small saucer, or coaster to contain materials neatly.",
   ];
-  if (chosenCatalogItems.some((i) => i.id === "bay_leaf")) {
-    preparation.push("Supporting household tools: A pen or pencil for writing your guiding word upon the bay leaf or petition paper.");
+  if (needsContainmentDish) {
+    preparation.push(
+      "Supporting household tools: A shallow dish, small saucer, or coaster to contain materials neatly."
+    );
   }
-  if (chosenCatalogItems.some((i) => i.id === "water")) {
-    preparation.push("Supporting household tools: A small clean cup or bowl of water.");
+  if (hasBayLeaf && !hasWritingTool) {
+    preparation.push(
+      "Supporting household tools: A pen or pencil for writing your guiding word upon the bay leaf."
+    );
   }
-  if (chosenCatalogItems.some((i) => i.isFireHazard)) {
+  if (hasWater) {
+    preparation.push("Supporting household tools: A small clean cup or bowl for the water.");
+  }
+  if (hasActiveFlame) {
     preparation.push("Supporting household tools: A sturdy heat-resistant dish or candleholder.");
+  } else if (hasFireHazard) {
+    preparation.push(
+      "Keep the candle unlit as a quiet, flame-free and smoke-free visual anchor on a flat surface."
+    );
   }
-  preparation.push("Take three slow, measured breaths, inhaling through the nose and exhaling with a heavy drop of the shoulders.");
+  preparation.push(
+    "Take three slow, measured breaths, inhaling through the nose and exhaling with a heavy drop of the shoulders."
+  );
 
   // 9. Generate Practical Ritual Steps
   const theWorking: WorkingRitualStep[] = [];
@@ -381,7 +496,10 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
   theWorking.push({
     step: stepIndex++,
     title: "Define the Sovereign Boundary",
-    instruction: `State your purpose aloud or write it clearly on a slip of scrap paper: “${statementText}” Keep the phrasing simple, direct, and free of pleading.`,
+    instruction:
+      hasPaper || hasWritingTool
+        ? `Pause silently and state your purpose clearly in plain words: “${statementText}” Keep the phrasing simple, direct, and free of pleading.`
+        : `State your purpose aloud or hold it quietly in mind: “${statementText}” Keep the phrasing simple, direct, and free of pleading.`,
   });
 
   // Step 2+: Handling each catalog ingredient in sequence
@@ -390,11 +508,11 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
       case "salt":
         theWorking.push({
           step: stepIndex++,
-          title: "Scatter the Salt",
+          title: "Place the Salt",
           instruction:
             timingCue === "morning"
-              ? "Place a modest pinch of salt into your shallow dish or around the petition paper. Acknowledge its mineral permanence as a traditional symbol of grounded boundaries, setting aside yesterday's residue."
-              : "Place a modest pinch of salt into your shallow dish or around the petition paper. Acknowledge its mineral permanence as a traditional symbol of grounded boundaries and containment.",
+              ? "Place a modest pinch of salt into your shallow dish. Acknowledge its mineral permanence as a traditional symbol of grounded boundaries, setting aside yesterday's residue."
+              : "Place a modest pinch of salt into your shallow dish. Acknowledge its mineral permanence as a traditional symbol of grounded boundaries and containment.",
         });
         break;
       case "rosemary":
@@ -402,7 +520,7 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
           step: stepIndex++,
           title: "Awaken the Rosemary",
           instruction:
-            "Take a sprig or pinch of rosemary and crush a few needles between your thumb and forefinger. Inhale the pungent, pine-like aroma deeply. Let the sharp scent dissolve mental fatigue and anchor your alertness.",
+            "Take a sprig or pinch of rosemary and gently rub a few needles between your thumb and forefinger. Note the crisp, pine-like aroma as a quiet sensory cue to gather your attention.",
         });
         break;
       case "basil":
@@ -434,9 +552,9 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
       case "black_pepper":
         theWorking.push({
           step: stepIndex++,
-          title: "Scatter the Pepper Shield",
+          title: "Place the Black Pepper",
           instruction:
-            "Add a few grains of black pepper to your dish. Declare that any draining dynamic or hostile noise is denied hospitality in your space.",
+            "Add a few grains of black pepper to your dish. Let it serve as a symbolic marker of firm boundaries against draining dynamics or unwanted disruption.",
         });
         break;
       case "honey":
@@ -444,15 +562,15 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
           step: stepIndex++,
           title: "Add the Honey",
           instruction:
-            "Add a small drop of honey to your dish beside the herbs. Soften any bitter defensiveness and invite quiet harmony into your posture.",
+            "Add a small drop of honey to your dish. Let it symbolize softening defensive friction and meeting the moment with patience.",
         });
         break;
       case "coffee":
         theWorking.push({
           step: stepIndex++,
-          title: "Command the Coffee Spark",
+          title: "Place the Coffee",
           instruction:
-            "Add a pinch of ground coffee to the dish. Let the bitter, roasty aroma serve as a wake-up call to snap you out of passive hesitation.",
+            "Add a pinch of ground coffee to the dish. Let its roasted aroma serve as a simple sensory cue to shift from hesitation into focused attention.",
         });
         break;
       case "olive_oil":
@@ -460,7 +578,7 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
           step: stepIndex++,
           title: "Add the Olive Oil",
           instruction:
-            "Touch one drop of olive oil into your dish or beside the herbs. Let it symbolically represent smoothing over friction and easing practical movement without applying oil to skin, money, or valuables.",
+            "Place one drop of olive oil into your dish. Let it symbolically represent smoothing over friction and easing practical movement without applying oil to skin, money, or valuables.",
         });
         break;
       case "water":
@@ -468,26 +586,67 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
           step: stepIndex++,
           title: "Set the Water",
           instruction:
-            "Place your small cup or bowl of clean water before you. Look into the still water as a quiet symbol of mental reset and clear circulation, keeping your mind steady and unhurried.",
+            "Place your small cup or bowl of clean water before you. Look into the still water as a quiet symbol of mental reset and clear reflection, keeping your attention steady and unhurried.",
         });
         break;
       case "white_candle":
       case "black_candle":
-        theWorking.push({
-          step: stepIndex++,
-          title: `Light the ${item.name}`,
-          instruction: `Set the candle firmly in your heat-safe dish and light the wick. Focus your gaze on the still core of the flame for one full minute without speaking. (No flame desired? Simply use the unlit pillar as a silent architectural focal point.)`,
-        });
+        if (flameFree || smokeFree) {
+          theWorking.push({
+            step: stepIndex++,
+            title: `Place the Unlit ${item.name}`,
+            instruction: `Set the unlit ${item.name.toLowerCase()} upright on a stable surface as a silent, flame-free and smoke-free visual anchor. Rest your gaze on its steady form for a few slow breaths without lighting it.`,
+          });
+        } else {
+          theWorking.push({
+            step: stepIndex++,
+            title: `Light the ${item.name}`,
+            instruction: `Set the ${item.name.toLowerCase()} firmly in your heat-safe dish and light the wick. Focus your gaze on the still core of the flame for one full minute without speaking. (No flame desired? Keep the candle unlit as a quiet visual focal point.)`,
+          });
+        }
         break;
     }
   });
 
-  // Integrated custom ingredients steps
-  integratedCustoms.forEach((custom) => {
+  // Practical writing step for Paper / Pen custom items (used as writing tools, not offerings)
+  if (hasPaper && hasWritingTool) {
+    const paperNames = paperCustoms.map((p) => p.name).join(" and ");
+    const toolNames = writingToolCustoms.map((t) => t.name).join(" and ");
+    theWorking.push({
+      step: stepIndex++,
+      title: "Write Your Intention and Next Step",
+      instruction:
+        timingCue === "morning"
+          ? `Use your ${toolNames} to write “${statementText}” at the top of your ${paperNames}, followed by one calm priority you will protect this morning. Read it once slowly.`
+          : `Use your ${toolNames} to write “${statementText}” on your ${paperNames}, followed by one plain sentence describing what is within your control right now. Read it once slowly.`,
+    });
+  } else if (hasPaper) {
+    const paperNames = paperCustoms.map((p) => p.name).join(" and ");
+    theWorking.push({
+      step: stepIndex++,
+      title: `Write on ${paperCustoms[0].name}`,
+      instruction:
+        timingCue === "morning"
+          ? `Using a pen or pencil, write “${statementText}” on your ${paperNames}, followed by one clear priority for the morning ahead. Read your words once plainly.`
+          : `Using a pen or pencil, write “${statementText}” on your ${paperNames}, followed by one plain next step or boundary you want to remember.`,
+    });
+  } else if (hasWritingTool) {
+    const toolNames = writingToolCustoms.map((t) => t.name).join(" and ");
+    theWorking.push({
+      step: stepIndex++,
+      title: `Record with ${writingToolCustoms[0].name}`,
+      instruction: `Take your ${toolNames} and jot down “${statementText}” along with one practical step on a notebook page or scrap note. Read what you wrote once aloud or silently.`,
+    });
+  }
+
+  // Remaining non-writing custom ingredients
+  otherCustoms.forEach((custom) => {
     theWorking.push({
       step: stepIndex++,
       title: `Anchor the ${custom.name}`,
-      instruction: `Place your ${custom.name} firmly within the dish. Touch the object deliberately, transferring your conscious resolve into physical reality.`,
+      instruction: needsContainmentDish
+        ? `Place your ${custom.name} neatly beside or within the dish. Hold your attention on it deliberately for a moment as a tangible marker of your intention.`
+        : `Set your ${custom.name} neatly before you on the table. Hold your attention on it deliberately for a moment as a tangible marker of your intention.`,
     });
   });
 
@@ -499,14 +658,42 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
       "Take one slow, grounding breath and press your hands flat against the table. Speak with quiet finality: 'The boundary is drawn; the ritual is set.'",
   });
 
-  // 10. Closing Instructions
-  const hasFireHazard = chosenCatalogItems.some((i) => i.isFireHazard);
-  let closing =
-    "Extinguish any candle flame with a snuffer or by gently fanning it out—never leave it unattended. Dispose of used ritual salt into ordinary household trash to protect soil ecosystems (or dissolve it down the drain with running water). Organic herb leaves may be returned to garden compost. Wash your hands thoroughly with cold water to mark the return to ordinary consciousness.";
-  if (!hasFireHazard) {
-    closing =
-      "Keep any petition paper or inscribed bay leaf in a notebook or private drawer until the ritual concludes. Discard used ritual salt into ordinary household trash to protect soil ecosystems, return organic herb leaves to compost, and wash your hands in cool tap water.";
+  // 10. Dynamic Closing Instructions (only reference items actually used)
+  const closingParts: string[] = [];
+  if (hasActiveFlame) {
+    closingParts.push(
+      "Extinguish the candle flame with a snuffer or by gently fanning it out—never leave it unattended."
+    );
+  } else if (hasFireHazard) {
+    closingParts.push("Put the unlit candle away safely for future use.");
   }
+  if (hasPaper) {
+    closingParts.push(
+      `Keep your ${paperCustoms.map((p) => p.name).join(" and ")} in a notebook or private drawer until you choose to recycle it.`
+    );
+  } else if (hasBayLeaf) {
+    closingParts.push("Keep the inscribed bay leaf in a private drawer or compost it when finished.");
+  }
+  if (hasSalt) {
+    closingParts.push(
+      "Discard used ritual salt into ordinary household trash to protect soil ecosystems (or dissolve it down the drain with running water)."
+    );
+  }
+  if (hasHerb && !hasBayLeaf) {
+    closingParts.push("Return organic herb sprigs or leaves to compost or household waste.");
+  }
+  if (hasWater) {
+    closingParts.push("Pour out the water cleanly and rinse the cup or bowl.");
+  }
+  if (hasIngestibleRiskItem || hasWater) {
+    closingParts.push("Wash your hands with cool water to mark the return to ordinary tasks.");
+  }
+  if (closingParts.length === 0) {
+    closingParts.push(
+      "Set down your tools neatly and take one quiet pause to mark the return to ordinary tasks."
+    );
+  }
+  const closing = closingParts.join(" ");
 
   // 11. Optional Timing Note (Consistent time cues: morning never receives bedtime advice)
   let optionalTiming: string | undefined = undefined;
@@ -515,20 +702,20 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
       "Optional tradition: Conduct during the opening hour of your day or upon waking, establishing an unhurried, grounded cadence before external demands arrive.";
   } else if (timingCue === "bedtime") {
     optionalTiming =
-      "Optional tradition: Conduct in the quiet hour before sleep to encourage nervous system decompression and clear away the day's residue.";
+      "Optional tradition: Conduct in the quiet hour before sleep to mark a calm transition and set aside the day's noise.";
   } else if (effectiveIntention === "Protection" || effectiveIntention === "Cleansing") {
     optionalTiming =
-      "Optional tradition: Conduct at twilight or during the waning moon, when energy naturally favors release and perimeter severance.";
+      "Optional tradition: Conduct at twilight or during a waning moon, traditionally associated with release and clear boundaries.";
   } else if (effectiveIntention === "Prosperity" || effectiveIntention === "Luck" || effectiveIntention === "Confidence") {
     optionalTiming =
-      "Optional tradition: Conduct near sunrise or during the waxing moon, when energy symbolically aligns with fresh growth and outward momentum.";
+      "Optional tradition: Conduct in the morning or during a waxing moon, traditionally associated with steady momentum and new plans.";
   } else if (effectiveIntention === "Rest" || effectiveIntention === "Love") {
     optionalTiming =
-      "Optional tradition: Conduct in the quiet evening hour or on a Friday to encourage nervous system decompression.";
+      "Optional tradition: Conduct in a quiet evening hour or on a Friday to mark a gentle pause in the week.";
   }
 
   // 12. Consider (Reflection Prompt)
-  let consider = "What daily habit or boundary must you adjust in order to let this ritual do its job?";
+  let consider = "What daily habit or boundary must you adjust in order to support this intention in everyday life?";
   if (timingCue === "morning") {
     consider = "What is the single most important tone or boundary you choose to protect throughout the day ahead?";
   } else if (timingCue === "bedtime") {
@@ -551,7 +738,7 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
   let carryThisWithYou = "Translate this symbolic ritual into one concrete physical action before the sun sets today.";
   if (timingCue === "morning") {
     carryThisWithYou =
-      "Take your first morning sips in deliberate quiet. Hold this calm center before opening your inbox or answering external requests.";
+      "Spend your first quiet minutes of the morning in deliberate stillness before opening your inbox or answering external requests.";
   } else if (timingCue === "bedtime") {
     carryThisWithYou =
       "Turn off phone notifications 30 minutes before sleep and read a physical book in low light.";
@@ -566,18 +753,28 @@ export function synthesizeWorking(input: WorkingEngineInput): WorkingEngineResul
   } else if (effectiveIntention === "Prosperity") {
     carryThisWithYou = "Choose one bill or expense and write down its due date and your next direct step.";
   } else if (effectiveIntention === "Rest") {
-    carryThisWithYou = "Step away from screens for a 15-minute walk or quiet pause to let your nervous system settle.";
+    carryThisWithYou = "Step away from screens for a 15-minute walk or quiet pause to reset your attention.";
   }
 
-  // 14. Safety Notes (Relevant only to actual materials and instructions)
-  let safetyNotes: string | undefined = undefined;
-  if (hasFireHazard) {
-    safetyNotes =
-      "Fire Safety: Never leave a burning candle unattended. Always place candles on a heat-resistant surface away from drafts, pets, and flammable items. Witchcraft is an adjunct to practical self-direction, never a substitute for professional medical, legal, or financial care.";
-  } else {
-    safetyNotes =
-      "Practical Safety: Do not ingest essential oils, unvetted herbs, or ritual salt. Dispose of salt in household trash rather than outdoor soil. Witchcraft is an adjunct to practical self-direction, never a substitute for professional medical, legal, or psychological care.";
+  // 14. Safety Notes (Relevant only to actual materials and constraints)
+  const safetyParts: string[] = [];
+  if (hasActiveFlame) {
+    safetyParts.push(
+      "Fire Safety: Never leave a burning candle unattended. Always place candles on a heat-resistant surface away from drafts, pets, and flammable items."
+    );
+  } else if (flameFree || smokeFree) {
+    safetyParts.push("Flame-Free & Smoke-Free: This ritual uses no open flames, burning, or smoke.");
   }
+  if (hasIngestibleRiskItem) {
+    safetyParts.push("Practical Safety: Keep herbs, oils, and salt strictly for non-internal symbolic use.");
+  }
+  if (hasSalt) {
+    safetyParts.push("Dispose of salt in household trash rather than outdoor soil.");
+  }
+  safetyParts.push(
+    "This ritual is a reflective practice and not a replacement for professional healthcare, legal, financial, or psychological support."
+  );
+  const safetyNotes = safetyParts.join(" ");
 
   const generated: GeneratedWorking = {
     id: `working_${effectiveIntention.toLowerCase()}_${Date.now()}`,

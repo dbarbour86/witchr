@@ -519,9 +519,11 @@ Your previous response failed validation with the following error:
 
 RETRY REQUIREMENTS:
 1. Every single approved ingredient (${approvedNames.join(", ")}) MUST either:
-   - Appear in 'ingredientReasons' AND have a direct, meaningful physical instruction in 'ritualSteps'. Merely listing an item in ingredientReasons without giving it an active role in ritualSteps is forbidden.
-   - OR appear in 'leftOutIngredients' with an honest, factual explanation of why it was omitted.
-2. Return ONLY a valid JSON object matching the required schema.`;
+   - Appear in 'ingredientReasons' AND be explicitly named (using its exact approved name) with a direct, meaningful physical instruction inside 'ritualSteps'. Merely listing an item in 'ingredientReasons' or 'preparationSteps' is forbidden.
+   - OR be removed from 'ingredientReasons' and listed in 'leftOutIngredients' with an honest, factual explanation of why it was omitted.
+2. Use practical household tools for their intended purpose (for example, use paper and pen for writing or reflection rather than automatically treating them as ceremonial offerings in a dish).
+3. Respect the user's stated intention, additional context, timing cue, and any smoke-free or flame-free constraints.
+4. Return ONLY a valid JSON object matching the required schema.`;
 
       try {
         const retryText = await executeProviderCall(providerConfig, retryCorrectionPrompt);
